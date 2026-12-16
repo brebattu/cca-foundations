@@ -1,7 +1,7 @@
 # Accessing the API
 
 > **Cours :** Building with the Claude API (Anthropic Academy)
-> **Leçon :** Accessing the API (vidéo conceptuelle, sans code)
+> **Leçons :** Accessing the API · Making a request · Multi-turn conversations
 > **Objectif certification :** Claude Certified Architect – Foundations
 
 ---
@@ -13,6 +13,8 @@
 3. Le modèle traite le texte en 4 temps : **tokenisation → embeddings → contextualisation → génération**.
 4. La génération s'arrête sur un **token de fin** ou quand **`max_tokens`** est atteint.
 5. L'API renvoie : le **message généré**, l'**`usage`** (tokens consommés) et le **`stop_reason`**.
+6. `messages` est une **liste de messages** `{role, content}`, avec `role` = `user` ou `assistant`.
+7. **L'API ne garde rien en mémoire** : pour une conversation, tu stockes l'historique et tu le renvoies **en entier** à chaque requête.
 
 ---
 
@@ -83,6 +85,78 @@ Le serveur renvoie ensuite le texte au client.
 
 ---
 
+## Making a request
+
+Préparation (une fois) :
+
+- installer le **SDK Anthropic** de ton langage ;
+- mettre la clé API dans un fichier **`.env`** (`ANTHROPIC_API_KEY=...`), jamais dans le code ni sur Git ;
+- créer un **client** : il lit la clé et s'occupe des appels HTTP.
+
+Puis un appel = `messages.create` avec les 3 paramètres obligatoires. Ce que le SDK envoie :
+
+```json
+{
+  "model": "<nom-du-modele>",
+  "max_tokens": 1000,
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is quantum computing? Answer in one sentence."
+    }
+  ]
+}
+```
+
+Les 2 rôles d'un message :
+
+| `role`      | Qui parle                               |
+| ----------- | --------------------------------------- |
+| `user`      | Le texte que tu envoies (l'utilisateur) |
+| `assistant` | Le texte généré par Claude              |
+
+Le texte de la réponse se lit dans le **premier bloc de `content`** (`content[0].text` dans le cours).
+
+---
+
+## Multi-turn conversations
+
+**L'API ne stocke aucun message.** Chaque requête est indépendante : si tu envoies seulement la nouvelle question, Claude n'a aucun contexte.
+
+Pour tenir une conversation, ton code :
+
+1. garde une **liste `messages`** ;
+2. ajoute le message **`user`** ;
+3. envoie **toute la liste** à l'API ;
+4. ajoute la réponse de Claude en message **`assistant`** ;
+5. recommence au 2 pour la question suivante.
+
+```mermaid
+sequenceDiagram
+    participant S as Ton code
+    participant API as API Anthropic
+    S->>API: [user: Q1]
+    API-->>S: R1
+    Note over S: messages = [user: Q1, assistant: R1]
+    S->>API: [user: Q1, assistant: R1, user: Q2]
+    API-->>S: R2
+    Note over S: messages = [..., user: Q2, assistant: R2]
+```
+
+Exemple de 2ᵉ requête :
+
+```json
+"messages": [
+  { "role": "user",      "content": "Define quantum computing in one sentence." },
+  { "role": "assistant", "content": "Quantum computing uses qubits..." },
+  { "role": "user",      "content": "Write another sentence." }
+]
+```
+
+Dans le cours, ça se fait avec 3 petites fonctions : ajouter un message `user`, ajouter un message `assistant`, et `chat` (appelle l'API avec la liste).
+
+---
+
 ## Questions de vérification
 
 **Q1.** Pourquoi une app web ne doit-elle pas appeler l'API Anthropic depuis le navigateur ?
@@ -105,6 +179,22 @@ Le serveur renvoie ensuite le texte au client.
 
 <details><summary>Réponse</summary>Le message généré, <code>usage</code> (tokens d'entrée/sortie) et <code>stop_reason</code>.</details>
 
+**Q6.** Quelles sont les deux valeurs possibles de `role` dans `messages` ?
+
+<details><summary>Réponse</summary><code>user</code> (ton texte) et <code>assistant</code> (la réponse de Claude).</details>
+
+**Q7.** Où doit être stockée la clé API dans un projet ?
+
+<details><summary>Réponse</summary>Dans une variable d'environnement, via un fichier <code>.env</code> exclu de Git. Jamais en dur dans le code.</details>
+
+**Q8.** Au 2ᵉ message, Claude ne se souvient pas du 1ᵉʳ. Pourquoi ?
+
+<details><summary>Réponse</summary>L'API ne garde aucun historique. Il faut renvoyer toute la conversation (messages <code>user</code> et <code>assistant</code>) à chaque requête.</details>
+
+**Q9.** Conséquence de renvoyer tout l'historique à chaque tour ?
+
+<details><summary>Réponse</summary>Les tokens d'entrée (et donc le coût) augmentent à chaque tour.</details>
+
 ---
 
 ## Pour aller plus loin (hors vidéo)
@@ -112,9 +202,8 @@ Le serveur renvoie ensuite le texte au client.
 Ces points ne sont pas dans la leçon mais servent pour l'examen et les leçons suivantes :
 
 - Endpoint : `POST https://api.anthropic.com/v1/messages`. La clé est envoyée dans le header `x-api-key`.
-- `content` dans la réponse est une **liste de blocs** typés (`text`, `thinking`, `tool_use`…), pas une chaîne.
+- `content` dans la réponse est une **liste de blocs** typés (`text`, `thinking`, `tool_use`…), pas une chaîne. Sur les modèles récents, le premier bloc peut être `thinking` : filtrer sur `type == "text"` est plus sûr que `content[0].text`.
 - Autres valeurs de `stop_reason` (vues plus tard) : `stop_sequence`, `tool_use`, `pause_turn`, `refusal`, `model_context_window_exceeded`.
-- L'API est **sans état** : pour une conversation, on renvoie tout l'historique à chaque appel (leçon multi-turn).
 - Le cours utilise `anthropic-version: 2023-06-01`. Les SDK récents envoient `2026-10-21`, version avec laquelle `temperature`, `top_p` et `top_k` provoquent une erreur 400.
 
 Source doc : <https://platform.claude.com/docs/en/api/messages>
