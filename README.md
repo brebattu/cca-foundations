@@ -57,7 +57,7 @@ cca-foundations/
 
 | Projet        | Modules mobilisés | Statut |
 | ------------- | ----------------- | ------ |
-| _à compléter_ |                   |        |
+| [1929-carte-bourguignon](projets/1929-carte-bourguignon/) | 01 – Building with the Claude API | En cours (étapes 1-2) |
 
 ## Clé API
 

@@ -52,7 +52,7 @@ flowchart LR
 ├── data/
 │   └── regions.json          # données tirées de la carte
 ├── public/
-│   └── carte-1929.jpg        # image de la carte (test local)
+│   └── carte-1929.png        # image de la carte (test local)
 ├── .env.example
 ├── .env.local                # non commité
 └── README.md
@@ -72,8 +72,8 @@ flowchart LR
 
 Cocher au fur et à mesure :
 
-- [ ] Étape 1
-- [ ] Étape 2
+- [x] Étape 1
+- [x] Étape 2
 - [ ] Étape 3
 - [ ] Étape 4
 - [ ] Étape 5

@@ -1,0 +1,225 @@
+/* Valeurs reprises de la maquette Claude Design (claude design/index_1.html). */
+:root {
+  --bg: #ffffff;
+  --ink: #1a1a1a;
+  --ink-hover: #555555;
+  --text-secondary: #333333;
+  --placeholder: #6b6b6b;
+  --border: #d4d4d4;
+  --surface: #f5f5f5;
+  --font-sans: var(--font-inter), Inter, sans-serif;
+  --font-serif: var(--font-caslon), "Libre Caslon Text", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+a {
+  color: var(--ink);
+}
+a:hover {
+  color: var(--ink-hover);
+}
+
+/* ---------- Accueil ---------- */
+
+.home {
+  min-height: 100vh;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.carte {
+  width: 100%;
+  max-width: 580px;
+  height: auto;
+  aspect-ratio: 998 / 1007;
+  display: block;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 30px;
+  text-align: center;
+}
+
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chip {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: var(--bg);
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  cursor: pointer;
+}
+.chip:hover:not(:disabled) {
+  background: var(--surface);
+}
+.chip:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Zone de saisie ---------- */
+
+.composer {
+  width: 100%;
+  max-width: 720px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 16px 16px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--bg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+}
+
+.composer textarea {
+  width: 100%;
+  border: 0;
+  outline: none;
+  resize: none;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  background: transparent;
+}
+.composer textarea::placeholder {
+  color: var(--placeholder);
+}
+.composer:focus-within {
+  border-color: var(--ink-hover);
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.send {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  border: 0;
+  background: var(--ink);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.send:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------- Conversation ---------- */
+
+.conversation {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.conversation-header {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.conversation-title {
+  font-family: var(--font-serif);
+  font-size: 20px;
+}
+
+.messages {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.message {
+  font-size: 16px;
+  line-height: 26px;
+  white-space: pre-wrap;
+}
+
+.message-user {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 10px 18px;
+  border-radius: 22px;
+  background: var(--surface);
+}
+
+.message-assistant {
+  align-self: stretch;
+}
+
+.loading {
+  margin: 0;
+  color: var(--placeholder);
+  font-style: italic;
+}
+
+.conversation-footer {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  padding: 12px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--bg) 24px);
+}
+
+.error {
+  margin: 0;
+  color: #b3261e;
+  font-size: 14px;
+  text-align: center;
+}
+
+.usage {
+  margin: 0;
+  color: var(--placeholder);
+  font-size: 12px;
+}
