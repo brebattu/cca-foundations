@@ -74,7 +74,7 @@ Cocher au fur et à mesure :
 
 - [x] Étape 1
 - [x] Étape 2
-- [ ] Étape 3
+- [x] Étape 3
 - [ ] Étape 4
 - [ ] Étape 5
 - [ ] Étape 6

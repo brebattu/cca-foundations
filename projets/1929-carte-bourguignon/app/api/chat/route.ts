@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import { SYSTEM_PROMPT } from "@/lib/prompts";
 
 // Le client lit ANTHROPIC_API_KEY dans l'environnement (.env.local).
 // Ce fichier s'exécute uniquement côté serveur : la clé n'atteint jamais le navigateur.
@@ -58,6 +59,7 @@ export async function POST(request: Request) {
     const response = await client.messages.create({
       model: MODEL,
       max_tokens: MAX_TOKENS,
+      system: SYSTEM_PROMPT, // paramètre à part, pas un message de `messages`
       messages: messages satisfies Anthropic.MessageParam[],
     });
 

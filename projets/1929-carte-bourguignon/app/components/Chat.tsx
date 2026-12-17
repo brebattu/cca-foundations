@@ -8,6 +8,8 @@ import {
   type FormEvent,
   type KeyboardEvent,
 } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import carte from "@/public/carte-1929.png";
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -183,7 +185,13 @@ export default function Chat() {
       <div className="messages">
         {messages.map((m, i) => (
           <div key={i} className={`message message-${m.role}`}>
-            {m.content}
+            {m.role === "assistant" ? (
+              // Claude répond en Markdown. react-markdown n'interprète pas le HTML brut
+              // (pas de risque d'injection) ; remark-gfm ajoute tableaux et listes GitHub.
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{m.content}</ReactMarkdown>
+            ) : (
+              m.content
+            )}
           </div>
         ))}
         {loading && <p className="loading">Le chef réfléchit…</p>}
