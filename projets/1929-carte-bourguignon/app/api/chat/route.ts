@@ -1,4 +1,5 @@
 import Anthropic from "@anthropic-ai/sdk";
+import type { ChatMessage, StreamEvent } from "@/lib/chat";
 import { SYSTEM_PROMPT } from "@/lib/prompts";
 
 // Le client lit ANTHROPIC_API_KEY dans l'environnement (.env.local).
@@ -11,8 +12,6 @@ const MAX_TOKENS = 16000;
 // Garde-fous : l'historique vient du client, donc on ne lui fait pas confiance.
 const MAX_MESSAGES = 40; // plafonne le coût (tout l'historique est renvoyé à chaque tour)
 const MAX_CHARS_PER_MESSAGE = 4000;
-
-type ChatMessage = { role: "user" | "assistant"; content: string };
 
 /**
  * Vérifie que le corps reçu est un historique valide :
@@ -36,6 +35,25 @@ function validate(messages: unknown): messages is ChatMessage[] {
   }) && messages.length % 2 === 1; // dernier message = user
 }
 
+/** Traduit une erreur du SDK en message lisible, du cas le plus précis au plus général. */
+function errorMessage(error: unknown): string {
+  if (error instanceof Anthropic.AuthenticationError) {
+    return "Clé API invalide ou absente (voir .env.local).";
+  }
+  if (error instanceof Anthropic.RateLimitError) {
+    return "Trop de requêtes, réessaie dans un instant.";
+  }
+  if (error instanceof Anthropic.APIConnectionError) {
+    return "Impossible de joindre l'API Anthropic.";
+  }
+  if (error instanceof Anthropic.APIError) {
+    console.error("Erreur API Anthropic", error.status, error.message);
+    return `Erreur de l'API Anthropic (${error.status ?? "?"}).`;
+  }
+  console.error("Erreur inattendue", error);
+  return "Erreur inattendue côté serveur.";
+}
+
 export async function POST(request: Request) {
   let body: unknown;
   try {
@@ -54,63 +72,73 @@ export async function POST(request: Request) {
     );
   }
 
-  try {
-    // Multi-turn : l'API ne garde rien en mémoire, on lui envoie tout l'historique.
-    const response = await client.messages.create({
-      model: MODEL,
-      max_tokens: MAX_TOKENS,
-      system: SYSTEM_PROMPT, // paramètre à part, pas un message de `messages`
-      messages: messages satisfies Anthropic.MessageParam[],
-    });
+  // Streaming : l'API envoie la réponse morceau par morceau (événements SSE),
+  // le SDK les expose en itérable. Multi-turn : on envoie tout l'historique.
+  const stream = client.messages.stream({
+    model: MODEL,
+    max_tokens: MAX_TOKENS,
+    system: SYSTEM_PROMPT, // paramètre à part, pas un message de `messages`
+    messages: messages satisfies Anthropic.MessageParam[],
+  });
 
-    if (response.stop_reason === "refusal") {
-      return Response.json(
-        { error: "Claude a refusé de répondre à cette demande." },
-        { status: 422 },
-      );
-    }
+  // Si le navigateur ferme la connexion, on arrête la génération (et sa facturation).
+  request.signal.addEventListener("abort", () => stream.abort());
 
-    // `content` est une liste de blocs typés : on ne garde que le texte.
-    const text = response.content
-      .filter((block) => block.type === "text")
-      .map((block) => block.text)
-      .join("");
+  const encoder = new TextEncoder();
+  let open = true; // passe à false quand le flux est fermé ou annulé
 
-    return Response.json({
-      text,
-      stop_reason: response.stop_reason,
-      usage: {
-        input_tokens: response.usage.input_tokens,
-        output_tokens: response.usage.output_tokens,
-      },
-    });
-  } catch (error) {
-    // Du plus précis au plus général.
-    if (error instanceof Anthropic.AuthenticationError) {
-      return Response.json(
-        { error: "Clé API invalide ou absente (voir .env.local)." },
-        { status: 500 },
-      );
-    }
-    if (error instanceof Anthropic.RateLimitError) {
-      return Response.json(
-        { error: "Trop de requêtes, réessaie dans un instant." },
-        { status: 429 },
-      );
-    }
-    if (error instanceof Anthropic.APIConnectionError) {
-      return Response.json(
-        { error: "Impossible de joindre l'API Anthropic." },
-        { status: 502 },
-      );
-    }
-    if (error instanceof Anthropic.APIError) {
-      console.error("Erreur API Anthropic", error.status, error.message);
-      return Response.json(
-        { error: `Erreur de l'API Anthropic (${error.status ?? "?"}).` },
-        { status: 502 },
-      );
-    }
-    throw error;
-  }
+  // On relaie au navigateur un flux NDJSON : un StreamEvent JSON par ligne.
+  const body$ = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const send = (event: StreamEvent) => {
+        if (open) controller.enqueue(encoder.encode(JSON.stringify(event) + "\n"));
+      };
+
+      try {
+        for await (const event of stream) {
+          // On ne transmet que le texte. Les blocs `thinking` (vides par défaut
+          // sur Opus 5.5) et les autres événements sont ignorés.
+          if (
+            event.type === "content_block_delta" &&
+            event.delta.type === "text_delta"
+          ) {
+            send({ type: "text", text: event.delta.text });
+          }
+        }
+
+        // Message complet reconstitué par le SDK : stop_reason et usage.
+        const final = await stream.finalMessage();
+        send({
+          type: "done",
+          stop_reason: final.stop_reason,
+          usage: {
+            input_tokens: final.usage.input_tokens,
+            output_tokens: final.usage.output_tokens,
+          },
+        });
+      } catch (error) {
+        // Les erreurs de l'API (clé, quota…) arrivent ici, au moment de lire le flux.
+        if (!(error instanceof Anthropic.APIUserAbortError)) {
+          send({ type: "error", error: errorMessage(error) });
+        }
+      } finally {
+        if (open) {
+          open = false;
+          controller.close();
+        }
+      }
+    },
+    cancel() {
+      open = false;
+      stream.abort();
+    },
+  });
+
+  return new Response(body$, {
+    headers: {
+      "Content-Type": "application/x-ndjson; charset=utf-8",
+      "Cache-Control": "no-cache, no-transform",
+      "X-Accel-Buffering": "no", // évite la mise en tampon par un éventuel proxy
+    },
+  });
 }

@@ -19,7 +19,7 @@ flowchart LR
     U["Navigateur<br/>IHM chat (CSR, 'use client')<br/>garde l'historique messages"] -->|"POST /api/chat<br/>{ messages }"| R["Next.js – Route Handler<br/>app/api/chat/route.ts"]
     R -->|"SDK TypeScript<br/>+ clé API (.env.local)"| A["API Anthropic<br/>/v1/messages"]
     A -->|"réponse"| R
-    R -->|"réponse (puis streaming)"| U
+    R -->|"flux NDJSON (streaming)"| U
 ```
 
 - **IHM** : composants client (`'use client'`), exécutés dans le navigateur.
@@ -75,7 +75,7 @@ Cocher au fur et à mesure :
 - [x] Étape 1
 - [x] Étape 2
 - [x] Étape 3
-- [ ] Étape 4
+- [x] Étape 4
 - [ ] Étape 5
 - [ ] Étape 6
 - [ ] Étape 7

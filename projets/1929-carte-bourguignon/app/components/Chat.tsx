@@ -5,16 +5,13 @@ import {
   useEffect,
   useRef,
   useState,
-  type FormEvent,
+  type SubmitEvent,
   type KeyboardEvent,
 } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { ChatMessage, StreamEvent, Usage } from "@/lib/chat";
 import carte from "@/public/carte-1929.png";
-
-type ChatMessage = { role: "user" | "assistant"; content: string };
-
-type Usage = { input_tokens: number; output_tokens: number };
 
 const SUGGESTIONS = [
   "Que manger en Bourgogne ?",
@@ -33,9 +30,10 @@ export default function Chat() {
 
   const started = messages.length > 0;
 
-  // Fait défiler jusqu'au dernier message.
+  // Fait défiler jusqu'au dernier message (sans animation pendant le streaming,
+  // sinon chaque morceau de texte relance un défilement animé).
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
+    endRef.current?.scrollIntoView({ behavior: loading ? "auto" : "smooth" });
   }, [messages, loading]);
 
   async function send(text: string) {
@@ -57,19 +55,59 @@ export default function Chat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: history }),
       });
-      const data = await res.json();
 
-      if (!res.ok) {
+      // Erreur avant le streaming (validation 400…) : réponse JSON classique.
+      if (!res.ok || !res.body) {
+        const data = await res.json().catch(() => ({}));
         throw new Error(data.error ?? `Erreur ${res.status}`);
       }
 
-      setMessages([...history, { role: "assistant", content: data.text }]);
-      setLastUsage(data.usage);
-      if (data.stop_reason === "max_tokens") {
+      // Lecture du flux NDJSON : un StreamEvent JSON par ligne.
+      const reader = res.body.pipeThrough(new TextDecoderStream()).getReader();
+      let buffer = "";
+      let answer = "";
+      let done: Extract<StreamEvent, { type: "done" }> | null = null;
+
+      while (true) {
+        const { value, done: finished } = await reader.read();
+        if (finished) break;
+
+        buffer += value;
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? ""; // dernière ligne éventuellement incomplète
+
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const event = JSON.parse(line) as StreamEvent;
+
+          if (event.type === "text") {
+            // Le texte s'affiche au fur et à mesure.
+            answer += event.text;
+            setMessages([...history, { role: "assistant", content: answer }]);
+          } else if (event.type === "error") {
+            throw new Error(event.error);
+          } else {
+            done = event;
+          }
+        }
+      }
+
+      if (!done) {
+        throw new Error("Réponse interrompue avant la fin.");
+      }
+      if (done.stop_reason === "refusal") {
+        throw new Error("Claude a refusé de répondre à cette demande.");
+      }
+      if (!answer.trim()) {
+        throw new Error("Réponse vide.");
+      }
+
+      setLastUsage(done.usage);
+      if (done.stop_reason === "max_tokens") {
         setError("Réponse coupée : limite max_tokens atteinte.");
       }
     } catch (err) {
-      // On retire la question restée sans réponse pour garder des rôles alternés,
+      // On retire la question (et la réponse partielle) pour garder des rôles alternés,
       // et on la remet dans le champ pour pouvoir la renvoyer.
       setMessages(messages);
       setInput(question);
@@ -79,7 +117,7 @@ export default function Chat() {
     }
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     send(input);
   }
@@ -144,7 +182,7 @@ export default function Chat() {
           alt="Carte gastronomique de la France, par A. Bourguignon, 1929"
           className="carte"
           sizes="(max-width: 628px) 100vw, 580px"
-          priority
+          preload
         />
         <h1 className="title">Quelle région voulez-vous goûter ?</h1>
         {composer}
@@ -194,7 +232,10 @@ export default function Chat() {
             )}
           </div>
         ))}
-        {loading && <p className="loading">Le chef réfléchit…</p>}
+        {/* Visible jusqu'au premier morceau de texte (le modèle peut réfléchir avant). */}
+        {loading && messages.at(-1)?.role === "user" && (
+          <p className="loading">Le chef réfléchit…</p>
+        )}
         <div ref={endRef} />
       </div>
 
