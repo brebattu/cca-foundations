@@ -22,3 +22,6 @@ yarn-error.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Résultats des évals (régénérables, contiennent les réponses complètes)
+evals/results/

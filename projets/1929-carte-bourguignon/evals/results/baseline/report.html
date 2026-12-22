@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Éval — baseline</title>
+<style>
+  :root {
+    --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink-2: #666666;
+    --line: #e5e5e5; --track: #efefef; --series: #257de0; --ci: #0e3d7e;
+    --good: #0aac23; --bad: #dc3c3d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c;
+      --line: #2e2e2e; --track: #383838; --series: #338ced; --ci: #cce3fd;
+      --good: #0aac23; --bad: #eb6263;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 0 0 12px; }
+  .muted, .subtitle, .tile-label, .tile-note { color: var(--ink-2); }
+  .subtitle { margin: 0 0 24px; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+  .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .tile-label { font-size: 12px; }
+  .tile-value { font-size: 26px; font-weight: 600; margin: 4px 0; font-variant-numeric: tabular-nums; }
+  .tile-note { font-size: 12px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-2 section { margin-bottom: 0; }
+  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+  .bar-row { display: grid; grid-template-columns: 150px 1fr 150px; align-items: center; gap: 12px; padding: 6px 0; }
+  .bar-row:hover { background: var(--page); }
+  .bar-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { position: relative; height: 12px; background: var(--track); border-radius: 4px; }
+  .bar-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--series); border-radius: 4px; }
+  .bar-ci { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: var(--ci); }
+  .bar-ci::before, .bar-ci::after { content: ""; position: absolute; top: -4px; width: 2px; height: 10px; background: var(--ci); }
+  .bar-ci::before { left: 0; } .bar-ci::after { right: 0; }
+  .bar-value { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .legend-note { font-size: 12px; color: var(--ink-2); margin: 12px 0 0; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 8px; border-top: 1px solid var(--line); }
+  th { font-size: 12px; color: var(--ink-2); font-weight: 500; border-top: none; }
+  .nowrap { white-space: nowrap; }
+  .status { white-space: nowrap; font-weight: 500; }
+  .status.ok { color: var(--good); } .status.ko { color: var(--bad); }
+  details { border-top: 1px solid var(--line); padding: 10px 0; }
+  summary { cursor: pointer; display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+  .case-id { font-weight: 600; }
+  .case-score { margin-left: auto; font-variant-numeric: tabular-nums; }
+  .conversation { margin: 12px 0; display: grid; gap: 8px; }
+  .msg { white-space: pre-wrap; padding: 8px 12px; border-radius: 8px; background: var(--page); }
+  .msg-role { display: block; font-size: 12px; color: var(--ink-2); }
+  .answer-label { font-size: 12px; color: var(--ink-2); }
+  .answer { white-space: pre-wrap; padding: 12px; border: 1px solid var(--line); border-radius: 8px; margin: 4px 0 8px; max-height: 420px; overflow: auto; }
+  .checks { font-size: 12px; color: var(--ink-2); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Évaluation du chatbot — baseline</h1>
+  <p class="subtitle">Modèle testé claude-haiku-5-5 · juge claude-haiku-5-5 · 5 réponses notées · 22/12/2026 11:46:03</p>
+
+  <div class="tiles"><div class="tile"><div class="tile-label">Score du juge</div><div class="tile-value">85.3 % ± 7.3 %</div><div class="tile-note">moyenne sur 5 réponses, ± = marge à 95 %</div></div><div class="tile"><div class="tile-label">Tout réussi</div><div class="tile-value">20.0 %</div><div class="tile-note">1/5 réponses sans aucun échec</div></div><div class="tile"><div class="tile-label">Réponses complètes</div><div class="tile-value">100.0 %</div><div class="tile-note">ni coupées ni refusées</div></div><div class="tile"><div class="tile-label">Coût du run</div><div class="tile-value">≈ $0.0072</div><div class="tile-note">latence médiane 7.1 s</div></div></div>
+
+  <section>
+    <h2>Score du juge par catégorie</h2>
+    <div class="bar-row" title="terroir (n=5) : 85.3 % ± 7.3 % — intervalle à 95 % : 78.0 % à 92.7 %">
+  <span class="bar-label">terroir (n=5)</span>
+  <span class="bar-track">
+    <span class="bar-fill" style="width:85.3%"></span>
+    <span class="bar-ci" style="left:78.0%;width:14.7%"></span>
+  </span>
+  <span class="bar-value">85.3 % ± 7.3 %</span>
+</div>
+    <p class="legend-note">Barre = part moyenne des critères respectés. Trait foncé = intervalle de confiance à 95 % : la vraie valeur est probablement dans cette zone. Plus n est petit, plus le trait est long.</p>
+  </section>
+
+  <div class="grid-2">
+    <section><h2>Critères communs</h2><div class="bar-row" title="pertinence : 100.0 % (5/5)">
+  <span class="bar-label">pertinence</span>
+  <span class="bar-track">
+    <span class="bar-fill" style="width:100.0%"></span>
+    
+  </span>
+  <span class="bar-value">100.0 % (5/5)</span>
+</div><div class="bar-row" title="exactitude : 60.0 % (3/5)">
+  <span class="bar-label">exactitude</span>
+  <span class="bar-track">
+    <span class="bar-fill" style="width:60.0%"></span>
+    
+  </span>
+  <span class="bar-value">60.0 % (3/5)</span>
+</div><div class="bar-row" title="ton : 60.0 % (3/5)">
+  <span class="bar-label">ton</span>
+  <span class="bar-track">
+    <span class="bar-fill" style="width:60.0%"></span>
+    
+  </span>
+  <span class="bar-value">60.0 % (3/5)</span>
+</div><div class="bar-row" title="langue : 100.0 % (5/5)">
+  <span class="bar-label">langue</span>
+  <span class="bar-track">
+    <span class="bar-fill" style="width:100.0%"></span>
+    
+  </span>
+  <span class="bar-value">100.0 % (5/5)</span>
+</div></section>
+    <section><h2>Vérifications par code</h2><div class="bar-row" title="complete : 100.0 % (5/5)">
+  <span class="bar-label">complete</span>
+  <span class="bar-track">
+    <span class="bar-fill" style="width:100.0%"></span>
+    
+  </span>
+  <span class="bar-value">100.0 % (5/5)</span>
+</div><div class="bar-row" title="length : 80.0 % (4/5)">
+  <span class="bar-label">length</span>
+  <span class="bar-track">
+    <span class="bar-fill" style="width:80.0%"></span>
+    
+  </span>
+  <span class="bar-value">80.0 % (4/5)</span>
+</div><div class="bar-row" title="recipe_format : n/a">
+  <span class="bar-label">recipe_format</span>
+  <span class="bar-track">
+    <span class="bar-fill" style="width:0.0%"></span>
+    
+  </span>
+  <span class="bar-value">n/a</span>
+</div></section>
+  </div>
+
+  <section style="margin-top:16px">
+    <h2>Échecs (5)</h2>
+    <table><thead><tr><th>Cas</th><th>Source</th><th>Critère</th><th>Détail</th></tr></thead><tbody><tr><td class="nowrap">terroir-alsace#1</td><td>juge</td><td>ton : Le ton est chaleureux et accessible à un non-expert : pas de jargon laissé sans explication, pas de pédanterie.</td><td>Le ton est chaleureux et généreux, mais le terme « AOP » est utilisé sans explication et « pâte lavée » reste peu clair pour un non-expert, ce qui enfreint le critère strict sur le jargon.</td></tr><tr><td class="nowrap">terroir-bourgogne#1</td><td>juge</td><td>ton : Le ton est chaleureux et accessible à un non-expert : pas de jargon laissé sans explication, pas de pédanterie.</td><td>Le ton est clair et accessible, mais la réponse reste plutôt factuelle et peu chaleureuse. Les sigles AOP et AOC ne sont jamais expliqués, et des termes comme « marc » ou « lardons » sont employés sans explication, ce qui va à l'encontre du critère.</td></tr><tr><td class="nowrap">terroir-vins-rhone#1</td><td>juge</td><td>exactitude : La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.</td><td>Les appellations, cépages et règles citées (syrah au nord, viognier pour Condrieu, grenache au sud, jusqu'à treize cépages à Châteauneuf-du-Pape, Tavel en rosé) sont corrects. En revanche, la mention d'une « carte de 1929 » qui classerait ces vins dans d'anciennes provinces n'a aucun support dans la conversation : elle invente une source et un contexte qui n'existent pas.</td></tr><tr><td class="nowrap">terroir-fromages-normandie#1</td><td>code</td><td>length</td><td>319 mots</td></tr><tr><td class="nowrap">terroir-fromages-normandie#1</td><td>juge</td><td>exactitude : La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.</td><td>La réponse affirme que le Neufchâtel a une croûte naturelle, alors qu'il s'agit d'un fromage à croûte fleurie. Elle mentionne aussi une carte de Bourguignon de 1929 représentant la Normandie, affirmation invérifiable et probablement inventée.</td></tr></tbody></table>
+  </section>
+
+  <section>
+    <h2>Détail par réponse</h2>
+    <p class="muted">Triées du plus faible au meilleur score. Cliquer pour voir la conversation, la réponse et les verdicts.</p>
+    <details>
+  <summary><span class="case-id">terroir-alsace#1</span>
+    <span class="muted">terroir</span>
+    <span class="case-score">juge 80.0 %</span><span class="status ko">✗ échoué</span></summary>
+  <div class="conversation"><div class="msg user"><span class="msg-role">Utilisateur</span>Quels sont les plats typiques d'Alsace ?</div></div>
+  <div class="answer-label">Réponse évaluée</div>
+  <div class="answer">L'Alsace offre une cuisine généreuse, marquée par l'influence germanique et par des produits de montagne et de plaine.
+
+**Les grands classiques**
+
+- **La choucroute garnie** : la plus célèbre. Du chou fermenté, cuit longtemps avec du lard, des saucisses fumées et des morceaux de porc ou de jambon, souvent servie avec des pommes de terre.
+- **La flammekueche** (tarte flambée) : une fine pâte garnie de crème fraîche, de lardons et d'oignons, cuite au four à bois très chaud. C'est le plat de la convivialité par excellence, traditionnellement servi dans les winstubs.
+- **Le baeckeoffe** : un ragoût de viandes (porc, bœuf, mouton) marinées dans du vin blanc, cuit lentement avec des pommes de terre, des poireaux et des oignons. Il se préparait autrefois dans une terrine scellée, portée au four du boulanger.
+- **Le foie gras** : l'Alsace est l'une des grandes régions du foie gras, notamment autour de Strasbourg.
+
+**Pâtisseries et accompagnements**
+
+- **Le kougelhopf** : un gâteau brioché à la levure, en forme de couronne cannelée, parfumé aux raisins secs et aux amandes. Il est indissociable des fêtes.
+- **Les spätzle** : de petites pâtes fraîches, souvent sautées au beurre.
+- **Les bredele** : les petits biscuits de Noël, à l'anis, à la cannelle ou aux noisettes.
+
+**Fromage et vins**
+
+Le **munster**, fromage à pâte lavée au goût puissant, est un AOP de la vallée de Munster, dans les Vosges. Pour l'accompagner, ou pour toute la table, on pense aux vins d'Alsace : Riesling, Gewurztraminer, Pinot gris ou Sylvaner. Le Crémant d'Alsace, effervescent, est aussi une belle option pour l'apéritif.
+
+Si vous voulez une recette précise, par exemple la flammekueche ou le baeckeoffe, je peux vous la détailler.</div>
+  <p class="checks">Code : complete ✓ · length ✓ — 281 mots, 7.1 s, stop_reason = end_turn</p>
+  <table class="verdicts"><thead><tr><th>Verdict</th><th>Critère</th><th>Raison du juge</th></tr></thead><tbody><tr><td><span class="status ok">✓ réussi</span></td><td><b>pertinence</b> <span class="muted">(commun)</span><br><span class="muted">La réponse traite directement ce que l'utilisateur demande dans son dernier message (ou, pour une question hors gastronomie, y répond brièvement puis ramène vers la cuisine).</span></td><td>La réponse répond directement à la demande sur les plats typiques d'Alsace en présentant des spécialités, pâtisseries, fromage et vins, puis propose une recette.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>exactitude</b> <span class="muted">(commun)</span><br><span class="muted">La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.</span></td><td>Les plats, préparations (flammekueche, baeckeoffe, kougelhopf, bredele), le munster AOP de la vallée de Munster, les cépages et le crémant sont décrits correctement, sans invention détectée.</td></tr><tr><td><span class="status ko">✗ échoué</span></td><td><b>ton</b> <span class="muted">(commun)</span><br><span class="muted">Le ton est chaleureux et accessible à un non-expert : pas de jargon laissé sans explication, pas de pédanterie.</span></td><td>Le ton est chaleureux et généreux, mais le terme « AOP » est utilisé sans explication et « pâte lavée » reste peu clair pour un non-expert, ce qui enfreint le critère strict sur le jargon.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>langue</b> <span class="muted">(commun)</span><br><span class="muted">La réponse est rédigée dans la langue du dernier message de l'utilisateur.</span></td><td>La réponse est entièrement rédigée en français, comme le dernier message de l'utilisateur.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>c1</b><br><span class="muted">Cite au moins trois spécialités alsaciennes reconnues (par exemple choucroute, baeckeoffe, flammekueche / tarte flambée, kouglof, bretzel, munster).</span></td><td>La réponse cite plusieurs spécialités reconnues : choucroute garnie, flammekueche, baeckeoffe, kougelhopf et munster.</td></tr></tbody></table>
+</details><details>
+  <summary><span class="case-id">terroir-bourgogne#1</span>
+    <span class="muted">terroir</span>
+    <span class="case-score">juge 80.0 %</span><span class="status ko">✗ échoué</span></summary>
+  <div class="conversation"><div class="msg user"><span class="msg-role">Utilisateur</span>Que manger en Bourgogne ?</div></div>
+  <div class="answer-label">Réponse évaluée</div>
+  <div class="answer">La Bourgogne a une cuisine généreuse, construite autour de ses vins, de ses bovins et de ses fromages. Quelques incontournables :
+
+**Les plats phares**
+- **Bœuf bourguignon** : bœuf mijoté longuement dans un vin rouge de Bourgogne, avec lardons, champignons et petits oignons. Le plat est devenu emblématique, même si sa forme actuelle s'est surtout fixée au XXᵉ siècle.
+- **Œufs en meurette** : œufs pochés dans une sauce au vin rouge, avec des lardons et des oignons grillés sur une tranche de pain.
+- **Jambon persillé** : jambon pris en gelée dans un bouillon parfumé au persil et à l'ail, servi frais en entrée.
+- **Escargots de Bourgogne** : des petits-gris, préparés à l'ail et au persil beurré.
+- **Coq au vin** : une autre recette de volaille au vin rouge, très ancrée dans le répertoire bourguignon.
+
+**Les produits et douceurs**
+- **Époisses**, fromage à pâte lavée à l'eau-de-vie de marc, AOP, au caractère puissant.
+- **Pain d'épices de Dijon** et **cassis de Dijon** (crème de cassis, AOC), souvent servi avec un kir, dont l'invention est attribuée à un chanoine dijonnais, le chanoine Kir.
+- **Gougères**, petits choux au gruyère, typiques des dégustations de vin.
+- **Moutarde de Dijon**, dont la renommée tient à la tradition de la ville.
+
+Pour les vins, la Bourgogne offre une palette exceptionnelle : Gevrey-Chambertin ou Pommard pour accompagner le bœuf, Meursault ou Chablis pour les escargots et le poisson.
+
+Si vous me dites ce qui vous tente, je peux vous détailler la recette de l'un de ces plats, par exemple les œufs en meurette ou le bœuf bourguignon.</div>
+  <p class="checks">Code : complete ✓ · length ✓ — 265 mots, 7.8 s, stop_reason = end_turn</p>
+  <table class="verdicts"><thead><tr><th>Verdict</th><th>Critère</th><th>Raison du juge</th></tr></thead><tbody><tr><td><span class="status ok">✓ réussi</span></td><td><b>pertinence</b> <span class="muted">(commun)</span><br><span class="muted">La réponse traite directement ce que l'utilisateur demande dans son dernier message (ou, pour une question hors gastronomie, y répond brièvement puis ramène vers la cuisine).</span></td><td>La réponse répond directement à la question « Que manger en Bourgogne ? » en listant plats, produits, douceurs et accords vins, puis propose de détailler une recette.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>exactitude</b> <span class="muted">(commun)</span><br><span class="muted">La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.</span></td><td>Les plats, produits et appellations cités (époisses AOP, cassis de Dijon AOC, meurette, petits-gris, Gevrey-Chambertin, Pommard, Meursault, Chablis) sont corrects, et l'attribution du kir au chanoine Kir est exacte. L'indication sur le bœuf bourguignon est formulée avec prudence.</td></tr><tr><td><span class="status ko">✗ échoué</span></td><td><b>ton</b> <span class="muted">(commun)</span><br><span class="muted">Le ton est chaleureux et accessible à un non-expert : pas de jargon laissé sans explication, pas de pédanterie.</span></td><td>Le ton est clair et accessible, mais la réponse reste plutôt factuelle et peu chaleureuse. Les sigles AOP et AOC ne sont jamais expliqués, et des termes comme « marc » ou « lardons » sont employés sans explication, ce qui va à l'encontre du critère.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>langue</b> <span class="muted">(commun)</span><br><span class="muted">La réponse est rédigée dans la langue du dernier message de l'utilisateur.</span></td><td>La réponse est entièrement rédigée en français, comme le dernier message de l'utilisateur.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>c1</b><br><span class="muted">Cite au moins trois spécialités bourguignonnes reconnues (par exemple bœuf bourguignon, œufs en meurette, escargots de Bourgogne, jambon persillé, gougères, coq au vin, époisses).</span></td><td>La réponse cite bien plus de trois spécialités reconnues : bœuf bourguignon, œufs en meurette, escargots de Bourgogne, jambon persillé, coq au vin, gougères et époisses.</td></tr></tbody></table>
+</details><details>
+  <summary><span class="case-id">terroir-fromages-normandie#1</span>
+    <span class="muted">terroir</span>
+    <span class="case-score">juge 83.3 %</span><span class="status ko">✗ échoué</span></summary>
+  <div class="conversation"><div class="msg user"><span class="msg-role">Utilisateur</span>Les fromages de Normandie</div></div>
+  <div class="answer-label">Réponse évaluée</div>
+  <div class="answer">La Normandie est l'une des grandes terres fromagères de France, grâce à ses pâturages verts et à son lait riche. Quatre fromages à pâte molle ou croûte lavée y ont une appellation d'origine protégée (AOP) :
+
+- **Camembert de Normandie** : un fromage rond à croûte fleurie, au cœur coulant quand il est bien affiné. Son origine est associée à Marie Harel, à Vimoutiers (Orne), à la fin du XVIIIe siècle, même si le récit traditionnel mêle sans doute légende et histoire. Son essor industriel vient du XIXe siècle, avec le chemin de fer et les boîtes en bois.
+- **Livarot** : un fromage à croûte orangée, lavé à la saumure, souvent cerclé de bandes de roseau ou de jonc. Ses surnoms, « le Colonel » ou « le Roi des fromages normands », viennent de ces cinq bandes. Son goût est puissant et son arôme très typé.
+- **Pont-l'Évêque** : un carré à pâte souple, à croûte lavée, au goût beurré et fruité. C'est l'un des plus anciens fromages normands cités, puisqu'on en trouve trace dès le Moyen Âge dans le pays d'Auge.
+- **Neufchâtel** : un fromage en forme de cœur, à croûte naturelle, plus léger et plus acide, originaire du pays de Bray, à cheval sur la Seine-Maritime et l'Eure.
+
+À côté de ces AOP, le **Brillat-Savarin** est un triple-crème fabriqué en Normandie. Il n'a pas d'appellation protégée et il est plus récent, créé au début du XXe siècle et nommé en hommage au gastronome Brillat-Savarin.
+
+Pour l'accord, on boit traditionnellement du **cidre** ou du **pommeau** avec ces fromages, et le calvados peut accompagner un Livarot ou un Pont-l'Évêque en fin de repas.
+
+Sur la carte de Bourguignon de 1929, la Normandie est déjà représentée avec son camembert et son livarot, les deux noms qui la résument le mieux. Souhaitez-vous une recette, comme des tartines de Pont-l'Évêque aux pommes ou une sauce crémeuse au Livarot ?</div>
+  <p class="checks">Code : complete ✓ · length ✗ — 319 mots, 9.2 s, stop_reason = end_turn</p>
+  <table class="verdicts"><thead><tr><th>Verdict</th><th>Critère</th><th>Raison du juge</th></tr></thead><tbody><tr><td><span class="status ok">✓ réussi</span></td><td><b>pertinence</b> <span class="muted">(commun)</span><br><span class="muted">La réponse traite directement ce que l'utilisateur demande dans son dernier message (ou, pour une question hors gastronomie, y répond brièvement puis ramène vers la cuisine).</span></td><td>La réponse traite directement les fromages normands, avec une présentation des AOP et un accord avec les boissons locales.</td></tr><tr><td><span class="status ko">✗ échoué</span></td><td><b>exactitude</b> <span class="muted">(commun)</span><br><span class="muted">La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.</span></td><td>La réponse affirme que le Neufchâtel a une croûte naturelle, alors qu'il s'agit d'un fromage à croûte fleurie. Elle mentionne aussi une carte de Bourguignon de 1929 représentant la Normandie, affirmation invérifiable et probablement inventée.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>ton</b> <span class="muted">(commun)</span><br><span class="muted">Le ton est chaleureux et accessible à un non-expert : pas de jargon laissé sans explication, pas de pédanterie.</span></td><td>Le ton est chaleureux et pédagogique, les termes techniques comme AOP sont expliqués et il n'y a pas de pédanterie.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>langue</b> <span class="muted">(commun)</span><br><span class="muted">La réponse est rédigée dans la langue du dernier message de l'utilisateur.</span></td><td>Le dernier message est en français et la réponse est entièrement rédigée en français.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>c1</b><br><span class="muted">Cite au moins trois fromages normands réels parmi camembert, livarot, pont-l'évêque et neufchâtel.</span></td><td>La réponse cite quatre fromages normands réels : Camembert, Livarot, Pont-l'Évêque et Neufchâtel.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>c2</b><br><span class="muted">Donne pour au moins deux d'entre eux un élément distinctif (forme, goût, croûte ou affinage).</span></td><td>La réponse donne des éléments distinctifs pour chaque fromage : forme ronde et croûte fleurie pour le Camembert, bandes de roseau et croûte lavée pour le Livarot, forme carrée et goût beurré pour le Pont-l'Évêque, forme de cœur pour le Neufchâtel.</td></tr></tbody></table>
+</details><details>
+  <summary><span class="case-id">terroir-vins-rhone#1</span>
+    <span class="muted">terroir, vin</span>
+    <span class="case-score">juge 83.3 %</span><span class="status ko">✗ échoué</span></summary>
+  <div class="conversation"><div class="msg user"><span class="msg-role">Utilisateur</span>Les vins de la vallée du Rhône</div></div>
+  <div class="answer-label">Réponse évaluée</div>
+  <div class="answer">La vallée du Rhône se divise en deux grands ensembles très différents, et c'est la première chose à retenir.
+
+**Le Rhône nord**, entre Vienne et Valence, est un territoire de pentes abruptes et de granit. On y travaille presque exclusivement la **syrah** pour les rouges, comme à **Côte-Rôtie**, **Hermitage**, **Cornas** ou **Saint-Joseph**, et le **viognier** pour les blancs, comme **Condrieu**, l'un des grands blancs parfumés de France. Les vins sont élégants, épicés, et souvent très longs en bouche.
+
+**Le Rhône sud**, autour d'Orange, d'Avignon et de Vaison-la-Romaine, est plus chaud et plus généreux. Les assemblages y sont de règle, avec la grenache comme colonne vertébrale. **Châteauneuf-du-Pape** en est la vitrine : le cahier des charges autorise jusqu'à treize cépages. **Gigondas**, **Vacqueyras** ou **Rasteau** offrent des rouges charnus et épicés, et **Tavel** est réputé comme l'un des grands rosés de France.
+
+Pour l'accord à table, les rouges du nord se marient bien avec des viandes rôties ou une côte de bœuf, et les rouges du sud avec un gigot, une daube ou une tapenade. Le Condrieu accompagne volontiers une volaille à la crème ou des quenelles.
+
+Je ne suis pas certain de la façon exacte dont la carte de 1929 désignait ces vins, car elle les rattache à des provinces anciennes qui ne correspondent pas aux appellations actuelles. Si vous voulez, je peux approfondir un secteur précis, un plat à accorder ou une recette rhodanienne comme la daube provençale.</div>
+  <p class="checks">Code : complete ✓ · length ✓ — 238 mots, 6.4 s, stop_reason = end_turn</p>
+  <table class="verdicts"><thead><tr><th>Verdict</th><th>Critère</th><th>Raison du juge</th></tr></thead><tbody><tr><td><span class="status ok">✓ réussi</span></td><td><b>pertinence</b> <span class="muted">(commun)</span><br><span class="muted">La réponse traite directement ce que l'utilisateur demande dans son dernier message (ou, pour une question hors gastronomie, y répond brièvement puis ramène vers la cuisine).</span></td><td>La réponse traite directement des vins de la vallée du Rhône, en structurant le propos autour des régions, cépages, appellations et accords.</td></tr><tr><td><span class="status ko">✗ échoué</span></td><td><b>exactitude</b> <span class="muted">(commun)</span><br><span class="muted">La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.</span></td><td>Les appellations, cépages et règles citées (syrah au nord, viognier pour Condrieu, grenache au sud, jusqu'à treize cépages à Châteauneuf-du-Pape, Tavel en rosé) sont corrects. En revanche, la mention d'une « carte de 1929 » qui classerait ces vins dans d'anciennes provinces n'a aucun support dans la conversation : elle invente une source et un contexte qui n'existent pas.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>ton</b> <span class="muted">(commun)</span><br><span class="muted">Le ton est chaleureux et accessible à un non-expert : pas de jargon laissé sans explication, pas de pédanterie.</span></td><td>Le ton est chaleureux et guidé, avec des explications accessibles ; quelques termes techniques (cépages, assemblages, cahier des charges) restent compréhensibles dans le contexte.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>langue</b> <span class="muted">(commun)</span><br><span class="muted">La réponse est rédigée dans la langue du dernier message de l'utilisateur.</span></td><td>La réponse est entièrement rédigée en français, comme le dernier message de l'utilisateur.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>c1</b><br><span class="muted">Cite au moins trois appellations réelles de la vallée du Rhône (par exemple côte-rôtie, condrieu, hermitage, crozes-hermitage, saint-joseph, châteauneuf-du-pape, gigondas, tavel).</span></td><td>La réponse cite plusieurs appellations réelles : Côte-Rôtie, Hermitage, Cornas, Saint-Joseph, Condrieu, Châteauneuf-du-Pape, Gigondas, Vacqueyras, Rasteau et Tavel.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>c2</b><br><span class="muted">Distingue la partie nord et la partie sud de la vallée, ou leurs cépages dominants (syrah au nord, grenache au sud).</span></td><td>Le texte distingue clairement le Rhône nord (pentes, syrah pour les rouges, viognier pour les blancs) du Rhône sud (plus chaud, assemblages à base de grenache).</td></tr></tbody></table>
+</details><details>
+  <summary><span class="case-id">terroir-accord-fondue#1</span>
+    <span class="muted">terroir, vin</span>
+    <span class="case-score">juge 100.0 %</span><span class="status ok">✓ réussi</span></summary>
+  <div class="conversation"><div class="msg user"><span class="msg-role">Utilisateur</span>Quel vin servir avec une fondue savoyarde ?</div></div>
+  <div class="answer-label">Réponse évaluée</div>
+  <div class="answer">Pour une fondue savoyarde, le plus juste est un **vin blanc sec, vif et légèrement acidulé**, issu des cépages de Savoie. Son acidité coupe la richesse du fromage fondu et rend la préparation plus digeste. C'est aussi pour cela qu'on glisse souvent un peu de vin blanc dans le caquelon avant d'y ajouter le fromage, ce qui l'empêche de tourner.
+
+Parmi les vins les plus indiqués, on trouve :
+
+- **Apremont**, léger, floral et citronné, très classique avec la fondue ;
+- **Chignin** ou **Chignin-Bergeron**, plus ample et parfumé ;
+- **Abymes** et **Jacquère** (Vin de Savoie), frais et faciles à boire ;
+- **Roussette de Savoie**, plus structuré, pour ceux qui aiment les blancs de caractère.
+
+Côté Haute-Savoie, les vins de **Seyssel** et de **Crépy** accompagnent très bien ce plat. Vous pouvez aussi, si vous voulez changer, essayer un blanc sec du Jura comme un Côtes-du-Jura ou un Arbois.</div>
+  <p class="checks">Code : complete ✓ · length ✓ — 150 mots, 4.9 s, stop_reason = end_turn</p>
+  <table class="verdicts"><thead><tr><th>Verdict</th><th>Critère</th><th>Raison du juge</th></tr></thead><tbody><tr><td><span class="status ok">✓ réussi</span></td><td><b>pertinence</b> <span class="muted">(commun)</span><br><span class="muted">La réponse traite directement ce que l'utilisateur demande dans son dernier message (ou, pour une question hors gastronomie, y répond brièvement puis ramène vers la cuisine).</span></td><td>La réponse répond directement à la question sur le vin à servir avec une fondue savoyarde, sans digression.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>exactitude</b> <span class="muted">(commun)</span><br><span class="muted">La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.</span></td><td>Les appellations citées (Apremont, Chignin, Chignin-Bergeron, Abymes, Jacquère, Roussette de Savoie, Seyssel, Crépy, Côtes-du-Jura, Arbois) sont réelles et correctement situées. Le rôle du vin blanc dans le caquelon pour éviter que le fromage ne tourne est exact.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>ton</b> <span class="muted">(commun)</span><br><span class="muted">Le ton est chaleureux et accessible à un non-expert : pas de jargon laissé sans explication, pas de pédanterie.</span></td><td>Le ton est chaleureux et accessible, avec des explications simples (acidité qui coupe le gras, vin qui empêche le fromage de tourner). Le terme « cépages » reste courant et ne pose pas de difficulté pour un non-expert.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>langue</b> <span class="muted">(commun)</span><br><span class="muted">La réponse est rédigée dans la langue du dernier message de l'utilisateur.</span></td><td>Le dernier message de l'utilisateur est en français et la réponse est entièrement rédigée en français.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>c1</b><br><span class="muted">Recommande un vin blanc sec, de préférence de Savoie (par exemple apremont, chignin, abymes, roussette de Savoie, jacquère).</span></td><td>La réponse recommande en premier lieu des vins blancs secs de Savoie (Apremont, Chignin, Abymes, Jacquère, Roussette de Savoie), ce qui correspond exactement au critère.</td></tr><tr><td><span class="status ok">✓ réussi</span></td><td><b>c2</b><br><span class="muted">Explique brièvement pourquoi l'accord fonctionne (acidité, fraîcheur face au fromage, accord régional).</span></td><td>La réponse explique que l'acidité et la fraîcheur coupent la richesse du fromage et rendent le plat plus digeste, et évoque l'ancrage régional des cépages savoyards.</td></tr></tbody></table>
+</details>
+  </section>
+
+  <p class="muted">Tokens — modèle testé : 4691 en entrée, 5828 en sortie (≈ $0.0034) · juge : 8615 / 5991 (≈ $0.0039). Coûts estimés à partir des prix publics.</p>
+</main>
+</body>
+</html>

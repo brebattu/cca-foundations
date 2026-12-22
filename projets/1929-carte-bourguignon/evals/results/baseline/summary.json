@@ -1,0 +1,107 @@
+{
+  "variant": "baseline",
+  "model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5",
+  "null_test": false,
+  "generated_at": "2026-12-22T10:46:03.590Z",
+  "n_results": 5,
+  "global": {
+    "n": 5,
+    "mean": 0.8533333333333335,
+    "half": 0.07333648478076923
+  },
+  "by_tag": {
+    "terroir": {
+      "n": 5,
+      "mean": 0.8533333333333335,
+      "half": 0.07333648478076923
+    }
+  },
+  "common": {
+    "pertinence": {
+      "passed": 5,
+      "total": 5
+    },
+    "exactitude": {
+      "passed": 3,
+      "total": 5
+    },
+    "ton": {
+      "passed": 3,
+      "total": 5
+    },
+    "langue": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "checks": {
+    "complete": {
+      "passed": 5,
+      "total": 5
+    },
+    "length": {
+      "passed": 4,
+      "total": 5
+    },
+    "recipe_format": {
+      "passed": 0,
+      "total": 0
+    }
+  },
+  "all_pass": {
+    "passed": 1,
+    "total": 5
+  },
+  "null_by_kind": {},
+  "failures": [
+    {
+      "id": "terroir-alsace",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert : pas de jargon laissé sans explication, pas de pédanterie.",
+      "detail": "Le ton est chaleureux et généreux, mais le terme « AOP » est utilisé sans explication et « pâte lavée » reste peu clair pour un non-expert, ce qui enfreint le critère strict sur le jargon."
+    },
+    {
+      "id": "terroir-bourgogne",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert : pas de jargon laissé sans explication, pas de pédanterie.",
+      "detail": "Le ton est clair et accessible, mais la réponse reste plutôt factuelle et peu chaleureuse. Les sigles AOP et AOC ne sont jamais expliqués, et des termes comme « marc » ou « lardons » sont employés sans explication, ce qui va à l'encontre du critère."
+    },
+    {
+      "id": "terroir-vins-rhone",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "exactitude : La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.",
+      "detail": "Les appellations, cépages et règles citées (syrah au nord, viognier pour Condrieu, grenache au sud, jusqu'à treize cépages à Châteauneuf-du-Pape, Tavel en rosé) sont corrects. En revanche, la mention d'une « carte de 1929 » qui classerait ces vins dans d'anciennes provinces n'a aucun support dans la conversation : elle invente une source et un contexte qui n'existent pas."
+    },
+    {
+      "id": "terroir-fromages-normandie",
+      "rep": 1,
+      "source": "code",
+      "criterion": "length",
+      "detail": "319 mots"
+    },
+    {
+      "id": "terroir-fromages-normandie",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "exactitude : La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.",
+      "detail": "La réponse affirme que le Neufchâtel a une croûte naturelle, alors qu'il s'agit d'un fromage à croûte fleurie. Elle mentionne aussi une carte de Bourguignon de 1929 représentant la Normandie, affirmation invérifiable et probablement inventée."
+    }
+  ],
+  "cost": {
+    "model": {
+      "input_tokens": 4691,
+      "output_tokens": 5828,
+      "usd": 0.0033831
+    },
+    "judge": {
+      "input_tokens": 8615,
+      "output_tokens": 5991,
+      "usd": 0.003857
+    }
+  },
+  "latency_median_s": 7.1
+}

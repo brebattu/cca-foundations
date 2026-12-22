@@ -1,0 +1,5 @@
+{
+  "model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5",
+  "system_sha256": "f51ce0c6a10bb4ed2cabd4211d419be9eb4ce95fad2fb577e2ba1e92881ec21c"
+}

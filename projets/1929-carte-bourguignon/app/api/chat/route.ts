@@ -1,13 +1,8 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { ChatMessage, StreamEvent } from "@/lib/chat";
-import { SYSTEM_PROMPT } from "@/lib/prompts";
+import { streamChat } from "@/lib/claude";
 
-// Le client lit ANTHROPIC_API_KEY dans l'environnement (.env.local).
-// Ce fichier s'exécute uniquement côté serveur : la clé n'atteint jamais le navigateur.
-const client = new Anthropic();
-
-const MODEL = process.env.ANTHROPIC_MODEL ?? "claude-opus-5-5";
-const MAX_TOKENS = 16000;
+// Ce fichier s'exécute uniquement côté serveur : la clé API n'atteint jamais le navigateur.
 
 // Garde-fous : l'historique vient du client, donc on ne lui fait pas confiance.
 const MAX_MESSAGES = 40; // plafonne le coût (tout l'historique est renvoyé à chaque tour)
@@ -73,13 +68,8 @@ export async function POST(request: Request) {
   }
 
   // Streaming : l'API envoie la réponse morceau par morceau (événements SSE),
-  // le SDK les expose en itérable. Multi-turn : on envoie tout l'historique.
-  const stream = client.messages.stream({
-    model: MODEL,
-    max_tokens: MAX_TOKENS,
-    system: SYSTEM_PROMPT, // paramètre à part, pas un message de `messages`
-    messages: messages satisfies Anthropic.MessageParam[],
-  });
+  // le SDK les expose en itérable. Appel partagé avec l'éval : voir lib/claude.ts.
+  const stream = streamChat(messages);
 
   // Si le navigateur ferme la connexion, on arrête la génération (et sa facturation).
   request.signal.addEventListener("abort", () => stream.abort());

@@ -97,6 +97,21 @@ ANTHROPIC_MODEL=claude-opus-5-5
 
 `ANTHROPIC_MODEL` permet de changer de modèle sans toucher au code (ex. `claude-haiku-5-5`, beaucoup moins cher, pour les tests).
 
+## Évaluer le prompt
+
+Mode d'emploi complet (principe, options, lecture des résultats, coûts) : [evals/README.md](evals/README.md). Chaque run écrit un rapport HTML d'une page dans `evals/results/<variante>/report.html` (dossier ignoré par git).
+
+```bash
+npm run eval -- --dry-run                     # liste les jobs, aucun appel API
+npm run eval -- --null-test                   # vérifie que le juge recale de mauvaises réponses
+npm run eval -- --limit 5                     # pilote sur 5 cas
+npm run eval                                  # run complet "baseline"
+npm run eval -- --variant v2 --prompt evals/prompt-v2.txt --reps 3
+npm run eval:compare -- baseline v2
+```
+
+Méthode : lancer le null-test avant de faire confiance au juge, lire quelques notes à la main, puis ne changer qu'une chose à la fois (prompt *ou* modèle) et conclure seulement si l'écart dépasse l'intervalle de confiance. Un run interrompu reprend où il s'est arrêté.
+
 ## Points d'attention
 
 - La clé API ne doit **jamais** apparaître dans un composant client ni dans une variable `NEXT_PUBLIC_*` (ces variables sont envoyées au navigateur).
