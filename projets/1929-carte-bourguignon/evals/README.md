@@ -178,6 +178,27 @@ Dans l'exemple, la v2 progresse nettement sur les pièges, mais le gain global n
 
 Ce test est volontairement prudent : il peut rater une petite amélioration réelle, mais il évite de croire à une amélioration qui n'est que du bruit.
 
+### Les variantes du prompt (`evals/prompts/`)
+
+Chaque fichier ajoute **une** technique du cours Prompt Engineering à la précédente, pour mesurer l'effet de chacune :
+
+| Fichier | Technique ajoutée |
+|---|---|
+| `v1.txt` | Aucune : le prompt d'origine du site |
+| `v2-clair.txt` | Clair et direct : la première ligne devient une instruction avec un verbe d'action |
+| `v3-specifique.txt` | Spécifique : consignes numérotées (longueur en mots, format de recette, sigles expliqués, hors-sujet, honnêteté) |
+| `v4-xml.txt` | Balises XML : mêmes consignes, rangées par section |
+| `v5-exemple.txt` | Exemple : un échange idéal (one-shot) et pourquoi il est réussi. **Retenue**, copiée dans `lib/prompts.ts` |
+
+```powershell
+npm.cmd run eval -- --variant v1 --prompt evals/prompts/v1.txt --reps 3
+npm.cmd run eval -- --variant v2 --prompt evals/prompts/v2-clair.txt --reps 3
+# … idem v3, v4, v5
+npm.cmd run eval:compare -- v1 v2
+```
+
+La variante gagnante est ensuite recopiée dans `lib/prompts.ts` : c'est seulement à ce moment que le site change.
+
 ## Bonnes pratiques
 
 - **Une seule modification à la fois** (le prompt *ou* le modèle), sinon on ne sait pas ce qui a joué.

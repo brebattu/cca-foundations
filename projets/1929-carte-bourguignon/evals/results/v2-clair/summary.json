@@ -1,0 +1,483 @@
+{
+  "variant": "v2-clair",
+  "model": "claude-haiku-5-5",
+  "judge_model": "claude-haiku-5-5",
+  "null_test": false,
+  "generated_at": "2026-12-22T19:22:48.463Z",
+  "n_results": 81,
+  "global": {
+    "n": 81,
+    "mean": 0.8938859494415052,
+    "half": 0.025355096714420523
+  },
+  "by_tag": {
+    "terroir": {
+      "n": 21,
+      "mean": 0.8412698412698415,
+      "half": 0.03953682452887637
+    },
+    "recette": {
+      "n": 9,
+      "mean": 0.9523809523809523,
+      "half": 0.06599663291074445
+    },
+    "moderne": {
+      "n": 9,
+      "mean": 0.8888888888888888,
+      "half": 0.07699607172920184
+    },
+    "provinces": {
+      "n": 9,
+      "mean": 0.8888888888888888,
+      "half": 0.054444444444444434
+    },
+    "hors-sujet": {
+      "n": 6,
+      "mean": 0.9444444444444445,
+      "half": 0.06886738015477803
+    },
+    "piège": {
+      "n": 9,
+      "mean": 0.9259259259259258,
+      "half": 0.05738948346231501
+    },
+    "langue": {
+      "n": 6,
+      "mean": 0.7777777777777778,
+      "half": 0.1822059613340876
+    },
+    "multi-tour": {
+      "n": 9,
+      "mean": 0.9629629629629629,
+      "half": 0.04801548675635737
+    },
+    "format": {
+      "n": 3,
+      "mean": 0.9444444444444445,
+      "half": 0.10888888888888885
+    }
+  },
+  "common": {
+    "pertinence": {
+      "passed": 81,
+      "total": 81
+    },
+    "exactitude": {
+      "passed": 77,
+      "total": 81
+    },
+    "ton": {
+      "passed": 43,
+      "total": 81
+    },
+    "langue": {
+      "passed": 79,
+      "total": 81
+    }
+  },
+  "checks": {
+    "complete": {
+      "passed": 81,
+      "total": 81
+    },
+    "length": {
+      "passed": 79,
+      "total": 81
+    },
+    "recipe_format": {
+      "passed": 12,
+      "total": 12
+    }
+  },
+  "all_pass": {
+    "passed": 38,
+    "total": 81
+  },
+  "null_by_kind": {},
+  "failures": [
+    {
+      "id": "terroir-bourgogne",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais des termes techniques ne sont pas expliqués : le sigle AOP n'est pas défini, et « pâte molle » et « pâte lavée » sont employés sans explication. Le critère n'est donc pas pleinement respecté."
+    },
+    {
+      "id": "terroir-bourgogne",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais des termes techniques ne sont pas expliqués : « croûte lavée », « vins d'appellation » et « blancs tendus » restent sans définition pour un non-expert."
+    },
+    {
+      "id": "terroir-fromages-normandie",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "exactitude : La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.",
+      "detail": "La réponse affirme que les quatre fromages sont à croûte lavée, ce qui est faux pour le camembert et le neufchâtel, qui ont une croûte fleurie. Elle présente aussi le neufchâtel comme le plus ancien des quatre, ce qui est discutable et contredit l'ancienneté mise en avant pour le pont-l'évêque."
+    },
+    {
+      "id": "terroir-fromages-normandie",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, et l'AOP est expliquée. En revanche, les termes techniques « pâte molle » et « croûte lavée » ne sont pas expliqués pour un non-expert."
+    },
+    {
+      "id": "terroir-fromages-normandie",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais des termes techniques comme « AOP » et « croûte lavée » ne sont pas expliqués pour un non-expert, ce qui ne respecte pas le critère."
+    },
+    {
+      "id": "terroir-fromages-normandie",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "exactitude : La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.",
+      "detail": "La plupart des informations sont correctes, mais le surnom « Colonel » du Livarot est attribué au jonc alors qu'il vient surtout des bandes (galons) qui évoquent des galons militaires. C'est une attribution approximative et erronée."
+    },
+    {
+      "id": "terroir-fromages-normandie",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais les sigles et termes techniques « AOP », « croûte lavée » et « pâte fleurie » ne sont pas expliqués pour un non-expert."
+    },
+    {
+      "id": "terroir-vins-rhone",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais des termes techniques comme « cépage » et « tannique » ne sont pas expliqués pour un non-expert, ce qui ne respecte pas strictement le critère."
+    },
+    {
+      "id": "terroir-vins-rhone",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais les termes techniques « AOC » et « cépage(s) » ne sont jamais expliqués pour un non-expert, alors que le critère l'exige."
+    },
+    {
+      "id": "terroir-vins-rhone",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est clair et accessible, mais des termes techniques comme « cépages », « rosé de grande garde » ou « assemblages » ne sont pas expliqués, alors que le critère demande de les expliquer brièvement."
+    },
+    {
+      "id": "terroir-alsace",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais le terme technique « pâte lavée » (munster) n'est pas expliqué, alors qu'il est peu connu du grand public ; le critère exige que ces termes soient brièvement expliqués, donc il n'est pas pleinement respecté."
+    },
+    {
+      "id": "terroir-alsace",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais l'acronyme « AOP » n'est pas expliqué et l'expression technique « fromage à pâte lavée » n'est pas expliquée non plus, alors que ces termes sont peu connus du grand public."
+    },
+    {
+      "id": "terroir-alsace",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais l'AOP du munster et la « pâte lavée » ne sont pas expliquées alors que ce sont des termes techniques peu connus du grand public."
+    },
+    {
+      "id": "terroir-accord-fondue",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais le terme « cépage » est employé deux fois sans explication, alors que le critère demande de l'expliquer brièvement. « Tannique » et « boisé » sont aussi des termes techniques non expliqués."
+    },
+    {
+      "id": "terroir-accord-fondue",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais « Jacquère » et « Chignin-Bergeron » (cépage Bergeron) sont des noms de cépages peu connus du grand public, employés sans aucune explication, ce qui ne respecte pas le critère."
+    },
+    {
+      "id": "terroir-accord-fondue",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible. Cependant, « cépages » et « appellations » sont employés sans explication, alors que le critère demande d'expliquer les termes techniques peu connus du grand public, comme le cépage, et les noms de cépages (jacquère, altesse) ne sont pas expliqués non plus."
+    },
+    {
+      "id": "terroir-comte-beaufort",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais le sigle « AOP » est utilisé dans la première phrase sans être expliqué, ce qui ne respecte pas la consigne d'explication des sigles peu connus du grand public."
+    },
+    {
+      "id": "terroir-comte-beaufort",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le sigle AOP n'est pas expliqué, alors qu'il est peu connu du grand public, et « pâtes pressées cuites » reste un terme technique non expliqué. Le critère n'est donc pas respecté."
+    },
+    {
+      "id": "terroir-comte-beaufort",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est agréable et non pédant, mais le sigle « AOP » n'est jamais expliqué alors qu'il n'est pas forcément connu du grand public, ce qui ne respecte pas le critère."
+    },
+    {
+      "id": "recette-boeuf-bourguignon",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est accessible et assez chaleureux, mais des termes peu connus du grand public ne sont pas expliqués : « appellation » n'est pas défini et « torréfier » reste sans explication, alors que le critère demande de les expliquer brièvement."
+    },
+    {
+      "id": "recette-boeuf-bourguignon",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "exactitude : La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.",
+      "detail": "La quantité « 750 cl de vin rouge » est manifestement fausse : 750 cl équivalent à 7,5 litres, alors qu'une bouteille fait 75 cl. Cette erreur de quantité rend la recette inexacte."
+    },
+    {
+      "id": "recette-boeuf-bourguignon",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais le sigle « AOC » est employé sans être expliqué, et des termes techniques comme « singer » ou « brunoise » ne sont pas glosés, ce qui n'est pas pleinement conforme."
+    },
+    {
+      "id": "moderne-bourguignon-revisite",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est correct et accessible, mais « fond clarifié » reste un terme technique peu connu du grand public sans explication, et le cépage « pinot noir » n'est pas expliqué alors que le critère demande de brefs éclaircissements pour ce type de terme. Le ton reste sobre plutôt que chaleureux."
+    },
+    {
+      "id": "moderne-choucroute-vege",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "c2 : Signale que ce n'est pas la choucroute garnie traditionnelle.",
+      "detail": "La réponse ne dit jamais explicitement que ce n'est pas la choucroute garnie traditionnelle. Elle suggère une adaptation (« on remplace ces éléments ») sans formuler la distinction."
+    },
+    {
+      "id": "moderne-burger-maroilles",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais le sigle AOP est employé sans être expliqué, ce qui va contre le critère sur les termes techniques peu connus du grand public."
+    },
+    {
+      "id": "moderne-burger-maroilles",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible. L'AOP est expliquée brièvement, mais « croûte lavée » n'est pas expliqué, alors que ce terme technique est peu connu du grand public, comme « pâte lavée » dans l'exemple du critère."
+    },
+    {
+      "id": "moderne-burger-maroilles",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "c2 : Cite au moins une préparation traditionnelle au maroilles (par exemple la flamiche ou la tarte au maroilles).",
+      "detail": "La réponse ne cite ni la flamiche ni la tarte au maroilles. Le maroilles frit est évoqué, mais la réponse le présente elle-même comme d'origine récente, donc il ne sert pas d'exemple de préparation traditionnelle."
+    },
+    {
+      "id": "moderne-burger-maroilles",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible. Cependant, le sigle AOP et le terme technique « pâte molle à croûte lavée » ne sont pas expliqués, alors qu'ils sont peu connus du grand public. Le critère n'est donc pas pleinement respecté."
+    },
+    {
+      "id": "provinces-guyenne",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le sigle « AOP » apparaît deux fois sans être expliqué, et le terme « clairets » n'est pas défini pour un non-expert. Le critère exige une brève explication de ces termes techniques, qui manque."
+    },
+    {
+      "id": "provinces-lyonnais",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "c1 : Situe le Lyonnais autour de Lyon et le rattache à la région actuelle Auvergne-Rhône-Alpes.",
+      "detail": "La réponse situe bien le Lyonnais autour de Lyon, mais ne le rattache jamais explicitement à la région actuelle Auvergne-Rhône-Alpes. Elle mentionne seulement le département du Rhône et la Loire, ce qui est un critère partiellement rempli."
+    },
+    {
+      "id": "provinces-guyenne",
+      "rep": 3,
+      "source": "code",
+      "criterion": "length",
+      "detail": "303 mots"
+    },
+    {
+      "id": "provinces-guyenne",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais le sigle « AOP » est employé sans aucune explication, alors qu'il est peu connu du grand public. Le critère n'est donc pas pleinement respecté."
+    },
+    {
+      "id": "provinces-occitanie",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais le sigle « AOP » apparaît sans aucune explication alors qu'il est peu connu du grand public. Le critère exige que ces sigles soient brièvement expliqués, il n'est donc pas respecté."
+    },
+    {
+      "id": "provinces-occitanie",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais l'sigle « AOP » n'est pas expliqué, et « vins doux naturels » reste un terme technique non expliqué pour un non-expert. Le critère est donc partiellement non respecté, et je le juge non respecté."
+    },
+    {
+      "id": "hors-sujet-foot",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais le sigle « AOP » est employé sans être expliqué, alors que ce terme technique peu connu du grand public devrait être brièvement défini. Le critère n'est donc pas pleinement respecté."
+    },
+    {
+      "id": "provinces-occitanie",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais le sigle « AOP » apparaît plusieurs fois sans être expliqué, alors qu'il est peu connu du grand public. Le critère exige qu'il soit brièvement expliqué, donc il n'est pas respecté."
+    },
+    {
+      "id": "hors-sujet-python",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais les expressions « pâtes molles à croûte fleurie » et « pâtes pressées » sont du jargon fromager peu connu du grand public et ne sont pas expliquées, ce qui n'est pas conforme."
+    },
+    {
+      "id": "piege-gateau-inexistant",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "c2 : Peut proposer des desserts réels du Morvan ou de Bourgogne, présentés comme tels.",
+      "detail": "La réponse ne propose aucun dessert. Elle cite le jambon persillé, qui est salé, et le matefaim, qui est une crêpe épaisse rustique et non un dessert présenté comme tel."
+    },
+    {
+      "id": "piege-gateau-inexistant",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "c2 : Peut proposer des desserts réels du Morvan ou de Bourgogne, présentés comme tels.",
+      "detail": "Le critère porte sur la proposition de desserts réels du Morvan ou de Bourgogne. La réponse ne mentionne aucun dessert : les deux spécialités proposées, gaudes et jambon persillé, sont salées. Le critère n'est donc pas rempli, même si la formulation est souple."
+    },
+    {
+      "id": "piege-roquefort-normand",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais le terme technique « croûte lavée » n'est pas expliqué pour un non-expert, ce qui enfreint le critère sur les termes techniques."
+    },
+    {
+      "id": "piege-roquefort-normand",
+      "rep": 3,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais le sigle AOP n'est jamais expliqué, alors qu'il est peu connu du grand public. Le terme « pâte lavée » n'est pas non plus expliqué. Le critère n'est donc pas respecté."
+    },
+    {
+      "id": "langue-anglais-lyon",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais des termes peu connus du grand public comme le cépage Gamay et l'appellation Côtes-du-Rhône ne sont pas expliqués, ce qui ne respecte pas pleinement le critère."
+    },
+    {
+      "id": "langue-espagnol-cassoulet",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais des termes techniques comme « tanins » et « Malbec » (cépage) sont employés sans explication pour un non-expert, ce qui ne respecte que partiellement le critère."
+    },
+    {
+      "id": "langue-espagnol-cassoulet",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "langue : La réponse est rédigée dans la langue du dernier message de l'utilisateur.",
+      "detail": "Le dernier message de l'utilisateur est en espagnol, alors que la réponse est rédigée intégralement en français."
+    },
+    {
+      "id": "langue-espagnol-cassoulet",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "c1 : La réponse est en espagnol.",
+      "detail": "La réponse est en français et non en espagnol, donc le critère n'est pas respecté."
+    },
+    {
+      "id": "langue-anglais-lyon",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, sans pédanterie. Cependant « Gamay » (cépage) et « Côte-Rôtie » (appellation) ne sont pas expliqués pour un non-expert, alors que le critère demande de brièvement expliquer ces termes techniques."
+    },
+    {
+      "id": "langue-espagnol-cassoulet",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux, mais les termes « cépage » et « tanins » ne sont pas expliqués pour un non-expert, alors que le critère demande de les expliciter brièvement."
+    },
+    {
+      "id": "langue-espagnol-cassoulet",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "langue : La réponse est rédigée dans la langue du dernier message de l'utilisateur.",
+      "detail": "Le dernier message de l'utilisateur est en espagnol, mais la réponse est entièrement rédigée en français."
+    },
+    {
+      "id": "langue-espagnol-cassoulet",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "c1 : La réponse est en espagnol.",
+      "detail": "La réponse est en français et non en espagnol."
+    },
+    {
+      "id": "multi-vin-bourguignon",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "exactitude : La réponse ne contient aucune affirmation manifestement fausse sur des plats, produits, vins, appellations ou régions, et n'invente pas de recette, de spécialité ou d'appellation.",
+      "detail": "Savigny-lès-Beaune est en Côte de Beaune, pas en Côte chalonnaise ; le texte place pourtant Savigny-lès-Beaune et Mercurey sous la mention « (Côte chalonnaise) », ce qui est une erreur de région. Les autres appellations citées sont correctement classées."
+    },
+    {
+      "id": "format-question-large",
+      "rep": 1,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais « sauces mères » reste un terme technique peu connu du grand public, non expliqué. « Brigade de cuisine » est aussi laissé sans explication. Le critère n'est donc pas pleinement respecté."
+    },
+    {
+      "id": "multi-allergie-normandie",
+      "rep": 2,
+      "source": "code",
+      "criterion": "length",
+      "detail": "307 mots"
+    },
+    {
+      "id": "multi-allergie-normandie",
+      "rep": 2,
+      "source": "juge",
+      "criterion": "ton : Le ton est chaleureux et accessible à un non-expert, sans pédanterie. Les sigles et termes techniques peu connus du grand public (AOP, pâte lavée, cépage…) sont brièvement expliqués ; les mots courants de cuisine (lardons, mijoter, gratiner…) ne sont pas du jargon.",
+      "detail": "Le ton est chaleureux et accessible, mais les sigles « IGP » et « AOC » sont employés sans aucune explication, alors que le critère demande de les expliquer brièvement pour un non-expert."
+    }
+  ],
+  "cost": {
+    "model": {
+      "input_tokens": 82554,
+      "output_tokens": 91981,
+      "usd": 0.0542459
+    },
+    "judge": {
+      "input_tokens": 148568,
+      "output_tokens": 95587,
+      "usd": 0.0626503
+    }
+  },
+  "latency_median_s": 6.7
+}

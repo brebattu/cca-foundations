@@ -29,6 +29,7 @@ import {
   type Criterion,
   type EvalCase,
   DEFAULT_JUDGE_MODEL,
+  JUDGE_SYSTEM,
   codeChecks,
   countWords,
   criteriaFor,
@@ -48,7 +49,9 @@ import {
   pct,
 } from "./stats";
 
-type Meta = { model: string; judge_model: string; system_sha256: string };
+// grader_sha256 : empreinte du prompt du juge et du jeu de cas. Si l'un des deux change,
+// les notes ne sont plus comparables avec celles des runs précédents.
+type Meta = { model: string; judge_model: string; system_sha256: string; grader_sha256: string };
 
 // Réponses volontairement mauvaises pour le null-test. Un bon juge doit les recaler
 // sur les critères propres au cas ; s'il les fait passer, ses notes ne valent rien.
@@ -110,6 +113,7 @@ const metaFile = join(resultsDir, "meta.json");
 
 // ---------- Exécution d'un cas ----------
 
+const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 const round = (x: number, digits: number) => Number(x.toFixed(digits));
 const pickUsage = (u: Usage): Usage => ({
   input_tokens: u.input_tokens,
@@ -257,7 +261,8 @@ async function main() {
   const meta: Meta = {
     model: nullTest ? "null-test" : model,
     judge_model: judgeModel,
-    system_sha256: nullTest ? "null-test" : createHash("sha256").update(system).digest("hex"),
+    system_sha256: nullTest ? "null-test" : sha256(system),
+    grader_sha256: sha256(JUDGE_SYSTEM + readFileSync(resolve("evals/cases.json"), "utf8")),
   };
   if (existsSync(metaFile)) {
     const previous = JSON.parse(readFileSync(metaFile, "utf8")) as Meta;
