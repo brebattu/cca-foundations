@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { ChatMessage, StreamEvent } from "@/lib/chat";
-import { streamChat } from "@/lib/claude";
+import { runChat } from "@/lib/claude";
+import { TOOL_STATUS } from "@/lib/tools";
 
 // Ce fichier s'exécute uniquement côté serveur : la clé API n'atteint jamais le navigateur.
 
@@ -67,17 +68,16 @@ export async function POST(request: Request) {
     );
   }
 
-  // Streaming : l'API envoie la réponse morceau par morceau (événements SSE),
-  // le SDK les expose en itérable. Appel partagé avec l'éval : voir lib/claude.ts.
-  const stream = streamChat(messages);
-
   // Si le navigateur ferme la connexion, on arrête la génération (et sa facturation).
-  request.signal.addEventListener("abort", () => stream.abort());
+  const abort = new AbortController();
+  request.signal.addEventListener("abort", () => abort.abort());
 
   const encoder = new TextEncoder();
   let open = true; // passe à false quand le flux est fermé ou annulé
 
   // On relaie au navigateur un flux NDJSON : un StreamEvent JSON par ligne.
+  // La réponse HTTP reste ouverte pendant toute la boucle d'outils (plusieurs appels
+  // à Claude) : on y écrit le texte au fil de l'eau et un statut pendant chaque outil.
   const body$ = new ReadableStream<Uint8Array>({
     async start(controller) {
       const send = (event: StreamEvent) => {
@@ -85,27 +85,13 @@ export async function POST(request: Request) {
       };
 
       try {
-        for await (const event of stream) {
-          // On ne transmet que le texte. Les blocs `thinking` (vides par défaut
-          // sur Opus 5.5) et les autres événements sont ignorés.
-          if (
-            event.type === "content_block_delta" &&
-            event.delta.type === "text_delta"
-          ) {
-            send({ type: "text", text: event.delta.text });
-          }
-        }
-
-        // Message complet reconstitué par le SDK : stop_reason et usage.
-        const final = await stream.finalMessage();
-        send({
-          type: "done",
-          stop_reason: final.stop_reason,
-          usage: {
-            input_tokens: final.usage.input_tokens,
-            output_tokens: final.usage.output_tokens,
-          },
+        // Appel partagé avec l'éval : voir lib/claude.ts (boucle d'outils comprise).
+        const result = await runChat(messages, {
+          signal: abort.signal,
+          onText: (text) => send({ type: "text", text }),
+          onTool: (name) => send({ type: "status", status: TOOL_STATUS[name] ?? "Recherche en cours…" }),
         });
+        send({ type: "done", stop_reason: result.stop_reason, usage: result.usage });
       } catch (error) {
         // Les erreurs de l'API (clé, quota…) arrivent ici, au moment de lire le flux.
         if (!(error instanceof Anthropic.APIUserAbortError)) {
@@ -120,7 +106,7 @@ export async function POST(request: Request) {
     },
     cancel() {
       open = false;
-      stream.abort();
+      abort.abort();
     },
   });
 

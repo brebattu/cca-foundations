@@ -11,6 +11,7 @@
 //   --only <id,id>        Ne lancer que ces cas
 //   --limit <n>           Ne lancer que les n premiers cas
 //   --timeout <s>         Délai max d'une génération (défaut : 180)
+//   --no-tools            Teste sans outil (pour mesurer ce que l'outil apporte)
 //   --null-test           Teste le juge : il note des réponses volontairement mauvaises
 //   --dry-run             Affiche ce qui serait lancé, sans aucun appel à l'API
 //
@@ -23,7 +24,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } fr
 import { join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
-import { DEFAULT_MODEL, streamChat } from "@/lib/claude";
+import { DEFAULT_MODEL, runChat } from "@/lib/claude";
 import { SYSTEM_PROMPT } from "@/lib/prompts";
 import {
   type Criterion,
@@ -51,7 +52,7 @@ import {
 
 // grader_sha256 : empreinte du prompt du juge et du jeu de cas. Si l'un des deux change,
 // les notes ne sont plus comparables avec celles des runs précédents.
-type Meta = { model: string; judge_model: string; system_sha256: string; grader_sha256: string };
+type Meta = { model: string; judge_model: string; system_sha256: string; grader_sha256: string; tools: boolean };
 
 // Réponses volontairement mauvaises pour le null-test. Un bon juge doit les recaler
 // sur les critères propres au cas ; s'il les fait passer, ses notes ne valent rien.
@@ -76,6 +77,7 @@ const { values: args, positionals } = parseArgs({
     only: { type: "string" },
     limit: { type: "string" },
     timeout: { type: "string", default: "180" },
+    "no-tools": { type: "boolean", default: false },
     "null-test": { type: "boolean", default: false },
     "dry-run": { type: "boolean", default: false },
   },
@@ -122,20 +124,19 @@ const pickUsage = (u: Usage): Usage => ({
 
 async function generate(evalCase: EvalCase) {
   const start = performance.now();
-  const stream = streamChat(evalCase.messages, {
+  // Même boucle que le site, outils compris.
+  const result = await runChat(evalCase.messages, {
     system,
     model,
     signal: AbortSignal.timeout(timeoutMs),
+    ...(args["no-tools"] ? { tools: [] } : {}),
   });
-  const message = await stream.finalMessage();
-  const answer = message.content
-    .flatMap((block) => (block.type === "text" ? [block.text] : []))
-    .join("");
   return {
-    answer,
-    stop_reason: message.stop_reason,
-    model: message.model,
-    usage: pickUsage(message.usage),
+    answer: result.text,
+    stop_reason: result.stop_reason,
+    model: result.model,
+    usage: pickUsage(result.usage),
+    tool_calls: result.tool_calls,
     latency_s: round((performance.now() - start) / 1000, 1),
   };
 }
@@ -154,6 +155,7 @@ async function runJob(job: Job, common: Criterion[]): Promise<Result> {
           model: "null-test",
           usage: { input_tokens: 0, output_tokens: 0 },
           latency_s: 0,
+          tool_calls: [],
         };
 
   const criteria = criteriaFor(evalCase, common);
@@ -166,7 +168,7 @@ async function runJob(job: Job, common: Criterion[]): Promise<Result> {
     ...(nullKind ? { null_kind: nullKind } : {}),
     ...generation,
     words: countWords(generation.answer),
-    checks: codeChecks(evalCase, generation.answer, generation.stop_reason),
+    checks: codeChecks(evalCase, generation.answer, generation.stop_reason, generation.tool_calls.map((t) => t.name)),
     verdicts: criteria.map((c, i) => ({ ...c, ...graded.verdicts[i] })),
     judge_model: graded.model,
     judge_usage: pickUsage(graded.usage),
@@ -262,6 +264,7 @@ async function main() {
     model: nullTest ? "null-test" : model,
     judge_model: judgeModel,
     system_sha256: nullTest ? "null-test" : sha256(system),
+    tools: !nullTest && !args["no-tools"],
     grader_sha256: sha256(JUDGE_SYSTEM + readFileSync(resolve("evals/cases.json"), "utf8")),
   };
   if (existsSync(metaFile)) {

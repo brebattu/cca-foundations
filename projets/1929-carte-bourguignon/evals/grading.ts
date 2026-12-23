@@ -18,6 +18,8 @@ export type EvalCase = {
   criteria: string[];
   /** Longueur maximale tolérée (mots). Défaut : DEFAULT_MAX_WORDS. */
   max_words?: number;
+  /** true : l'outil plats_par_region doit être appelé ; false : il ne doit pas l'être. Absent : non vérifié. */
+  expect_tool?: boolean;
 };
 
 type CasesFile = { common_criteria: Criterion[]; cases: EvalCase[] };
@@ -45,6 +47,8 @@ export type CodeChecks = {
   length: boolean;
   /** Pour une recette : une liste d'ingrédients et des étapes numérotées. null si non applicable. */
   recipe_format: boolean | null;
+  /** L'outil a été appelé si et seulement si le cas l'attend. null si le cas ne le précise pas. */
+  tool_use: boolean | null;
 };
 
 export function countWords(text: string): number {
@@ -55,6 +59,7 @@ export function codeChecks(
   evalCase: EvalCase,
   answer: string,
   stopReason: string | null,
+  toolsCalled: string[],
 ): CodeChecks {
   const isRecipe = evalCase.tags.includes("recette");
   return {
@@ -63,6 +68,10 @@ export function codeChecks(
     recipe_format: isRecipe
       ? /^\s*[-*•]\s+\S/m.test(answer) && /^\s*\d+[.)]\s+\S/m.test(answer)
       : null,
+    tool_use:
+      evalCase.expect_tool === undefined
+        ? null
+        : toolsCalled.includes("plats_par_region") === evalCase.expect_tool,
   };
 }
 

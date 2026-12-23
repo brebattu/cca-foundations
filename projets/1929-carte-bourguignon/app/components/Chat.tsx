@@ -25,6 +25,8 @@ export default function Chat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Statut affiché pendant qu'un outil s'exécute côté serveur (« Le chef consulte la carte… »).
+  const [status, setStatus] = useState<string | null>(null);
   const [lastUsage, setLastUsage] = useState<Usage | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
@@ -83,7 +85,11 @@ export default function Chat() {
           if (event.type === "text") {
             // Le texte s'affiche au fur et à mesure.
             answer += event.text;
+            setStatus(null);
             setMessages([...history, { role: "assistant", content: answer }]);
+          } else if (event.type === "status") {
+            // Le serveur exécute un outil : rien à afficher dans la réponse, seulement un statut.
+            setStatus(event.status);
           } else if (event.type === "error") {
             throw new Error(event.error);
           } else {
@@ -113,6 +119,7 @@ export default function Chat() {
       setInput(question);
       setError(err instanceof Error ? err.message : "Erreur inconnue");
     } finally {
+      setStatus(null);
       setLoading(false);
     }
   }
@@ -233,8 +240,8 @@ export default function Chat() {
           </div>
         ))}
         {/* Visible jusqu'au premier morceau de texte (le modèle peut réfléchir avant). */}
-        {loading && messages.at(-1)?.role === "user" && (
-          <p className="loading">Le chef réfléchit…</p>
+        {loading && (status || messages.at(-1)?.role === "user") && (
+          <p className="loading">{status ?? "Le chef réfléchit…"}</p>
         )}
         <div ref={endRef} />
       </div>

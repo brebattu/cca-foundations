@@ -54,9 +54,9 @@ function caseDetails(r: Result, evalCase: EvalCase | undefined, nullTest: boolea
   const checks = nullTest
     ? ""
     : `<p class="checks">Code : ${Object.entries(r.checks)
-        .filter(([, v]) => v !== null)
+        .filter(([, v]) => v != null)
         .map(([k, v]) => `${k} ${v ? "✓" : "✗"}`)
-        .join(" · ")} — ${r.words} mots, ${r.latency_s} s, stop_reason = ${esc(String(r.stop_reason))}</p>`;
+        .join(" · ")} — ${r.words} mots, ${r.latency_s} s, stop_reason = ${esc(String(r.stop_reason))}, outils : ${esc((r.tool_calls ?? []).map((t) => `${t.name}(${JSON.stringify(t.input)})${t.is_error ? " en erreur" : ""}`).join(", ") || "aucun")}</p>`;
   const verdicts = r.verdicts
     .map(
       (v) =>

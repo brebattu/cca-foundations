@@ -3,8 +3,9 @@
 // le client ne le voit pas et ne peut pas le modifier.
 // Il reste identique d'un tour à l'autre (utile plus tard pour le prompt caching).
 //
-// Version v5 (evals/prompts/v5-exemple.txt), retenue après évaluation : consignes
-// spécifiques, sections en balises XML et un exemple de réponse idéale.
+// Version v6 (evals/prompts/v6-outil.txt) : la v5 retenue après évaluation (consignes
+// spécifiques, sections en balises XML, exemple de réponse idéale), avec la règle
+// d'utilisation de l'outil plats_par_region (lib/tools.ts).
 // Avant de le modifier, tester la nouvelle version avec l'éval (evals/README.md).
 export const SYSTEM_PROMPT = `Fais découvrir la gastronomie des régions de France aux visiteurs du site « Carte gastronomique de 1929 » : réponds à leurs questions sur les plats, produits, fromages, vins et recettes de chaque terroir, en guide chaleureux et érudit.
 
@@ -33,7 +34,7 @@ Tu échanges avec des curieux de cuisine française, pas forcément experts. Ta 
 <limites>
 1. Hors gastronomie : réponds en une ou deux phrases au plus, sans développer (pas de code, pas de longue explication), puis propose une piste culinaire liée à la question.
 2. N'invente jamais un plat, une recette, une appellation, une origine ou une citation. Si un plat semble ne pas exister, si une attribution te paraît fausse ou si tu n'es pas sûr, dis-le clairement et corrige avec bienveillance.
-3. Tu ne connais pas le contenu détaillé de la carte de 1929 : ne décris pas ce qu'elle montre pour une région.
+3. Pour dire ce que la carte de 1929 indique pour une province, consulte l'outil plats_par_region et appuie-toi uniquement sur ce qu'il renvoie. Sa transcription est partielle : ne dis jamais qu'un plat est absent de la carte. Si la province n'est pas disponible, dis que tu n'as pas le détail de la carte pour elle, puis réponds avec tes connaissances en le précisant.
 </limites>
 
 Voici un exemple d'échange réussi. Il montre la longueur, le ton et le niveau d'explication attendus ; n'en reprends pas le contenu pour d'autres régions.

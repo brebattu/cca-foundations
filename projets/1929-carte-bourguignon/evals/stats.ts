@@ -20,6 +20,8 @@ export type Result = {
   model: string;
   usage: Usage;
   latency_s: number;
+  /** Outils appelés pendant la génération (absent dans les résultats d'avant l'étape 6). */
+  tool_calls?: { name: string; input: unknown; is_error: boolean }[];
   words: number;
   checks: CodeChecks;
   verdicts: Verdict[];
@@ -54,7 +56,7 @@ export type Stats = {
   global: MeanCI;
   by_tag: Record<string, MeanCI>;
   common: Record<string, Rate>;
-  checks: { complete: Rate; length: Rate; recipe_format: Rate };
+  checks: { complete: Rate; length: Rate; recipe_format: Rate; tool_use: Rate };
   /** Réponses qui réussissent tous les critères du juge et toutes les vérifications par code. */
   all_pass: Rate;
   /** Null-test : critères propres au cas validés, par type de mauvaise réponse (attendu ≈ 0). */
@@ -150,7 +152,9 @@ export function computeStats(
                 ? `${r.words} mots`
                 : name === "complete"
                   ? `stop_reason = ${r.stop_reason}`
-                  : "liste d'ingrédients ou étapes numérotées absentes",
+                  : name === "tool_use"
+                    ? `outils appelés : ${(r.tool_calls ?? []).map((t) => t.name).join(", ") || "aucun"}`
+                    : "liste d'ingrédients ou étapes numérotées absentes",
           })),
         ...r.verdicts
           .filter((v) => !v.pass)
@@ -179,6 +183,9 @@ export function computeStats(
       length: toRate(results.map((r) => r.checks.length)),
       recipe_format: toRate(
         results.flatMap((r) => (r.checks.recipe_format === null ? [] : [r.checks.recipe_format])),
+      ),
+      tool_use: toRate(
+        results.flatMap((r) => (r.checks.tool_use == null ? [] : [r.checks.tool_use])),
       ),
     },
     all_pass: toRate(

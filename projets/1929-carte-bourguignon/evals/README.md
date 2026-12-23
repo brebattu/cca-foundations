@@ -57,6 +57,7 @@ flowchart LR
 - `messages` : la conversation envoyée au chatbot, au format de l'API. Plusieurs messages = cas multi-tours.
 - `criteria` : ce que le juge vérifie pour ce cas (ils deviennent `c1`, `c2`…).
 - `max_words` : longueur maximale tolérée (300 par défaut).
+- `expect_tool` : `true` si l'outil `plats_par_region` doit être appelé, `false` s'il ne doit pas l'être. Absent : non vérifié.
 - `common_criteria` (en tête du fichier) : critères vérifiés sur **tous** les cas : pertinence, exactitude, ton, langue.
 
 Ce format est propre au projet ; il n'existe pas de standard. Tous les outils d'éval ont la même idée : une entrée, ce qu'on attend, des étiquettes. On utilise des **critères** plutôt qu'une réponse de référence, parce qu'une question de cuisine a mille bonnes réponses.
@@ -72,6 +73,7 @@ Catégories : `terroir`, `recette`, `moderne`, `provinces`, `hors-sujet`, `piege
 | `complete` | La réponse s'est terminée normalement (`stop_reason = end_turn`) : ni coupée, ni refusée. |
 | `length` | Nombre de mots ≤ `max_words`. |
 | `recipe_format` | Pour les recettes seulement : une liste à puces (ingrédients) et des étapes numérotées. |
+| `tool_use` | Pour les cas avec `expect_tool` : l'outil a été appelé quand il le fallait, et pas sinon. |
 
 **Par modèle juge** (Haiku 5.5, quelques dixièmes de centime par réponse) : il lit la conversation, la réponse et les critères. Pour chaque critère, il écrit une raison puis rend un verdict réussi / échoué. Sa sortie est imposée par les sorties structurées : le JSON est toujours valide.
 
@@ -105,6 +107,7 @@ Le `--` sépare les options de npm de celles du runner : tout ce qui suit est pa
 | `--only <id,id>` | tous | Ne lance que ces cas. Pratique pour retester un cas qui a échoué. |
 | `--limit <n>` | tous | Ne lance que les n premiers cas. Pour un essai pas cher. |
 | `--timeout <s>` | `180` | Abandonne une génération trop longue (comptée en erreur `timeout`). |
+| `--no-tools` | non | Teste sans l'outil `plats_par_region`, pour mesurer ce qu'il apporte. |
 | `--null-test` | non | Teste le juge au lieu du chatbot (voir plus bas). |
 | `--dry-run` | non | Affiche la liste des jobs sans rien appeler. Gratuit. |
 
@@ -188,7 +191,8 @@ Chaque fichier ajoute **une** technique du cours Prompt Engineering à la préc�
 | `v2-clair.txt` | Clair et direct : la première ligne devient une instruction avec un verbe d'action |
 | `v3-specifique.txt` | Spécifique : consignes numérotées (longueur en mots, format de recette, sigles expliqués, hors-sujet, honnêteté) |
 | `v4-xml.txt` | Balises XML : mêmes consignes, rangées par section |
-| `v5-exemple.txt` | Exemple : un échange idéal (one-shot) et pourquoi il est réussi. **Retenue**, copiée dans `lib/prompts.ts` |
+| `v5-exemple.txt` | Exemple : un échange idéal (one-shot) et pourquoi il est réussi. Retenue à l'issue de la comparaison |
+| `v6-outil.txt` | La v5, avec une règle d'utilisation de l'outil de l'étape 6. **Version actuelle du site** |
 
 ```powershell
 npm.cmd run eval -- --variant v1 --prompt evals/prompts/v1.txt --reps 3

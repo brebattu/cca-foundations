@@ -1,0 +1,63 @@
+{
+  "source": "Carte gastronomique de la France, A. Bourguignon, 1929 (lecture de public/carte-1929.png)",
+  "avertissement": "Transcription partielle : seules les mentions lisibles sur l'image du site sont reprises. La carte en cite davantage pour chaque province.",
+  "provinces": [
+    {
+      "province": "Bourgogne",
+      "regions_actuelles": ["Bourgogne-Franche-Comté"],
+      "pays": ["Basse Bourgogne", "Morvan", "Côte-d'Or", "Charolais"],
+      "villes": ["Dijon"],
+      "mentions": [
+        "les vins (Côte-d'Or)",
+        "le marc",
+        "la meurette (Dijon)",
+        "la gougère",
+        "la pochouse",
+        "les volailles",
+        "les bœufs (Charolais)"
+      ]
+    },
+    {
+      "province": "Lyonnais",
+      "regions_actuelles": ["Auvergne-Rhône-Alpes"],
+      "pays": [],
+      "villes": ["Lyon", "Saint-Étienne"],
+      "mentions": [
+        "le saucisson",
+        "les volailles",
+        "le gras-double"
+      ]
+    },
+    {
+      "province": "Normandie",
+      "regions_actuelles": ["Normandie"],
+      "pays": ["Cotentin", "Avranchin", "Collines de Normandie"],
+      "villes": ["Caen", "Vire", "Coutances", "Alençon"],
+      "mentions": [
+        "les moutons de pré-salé (Cotentin)",
+        "les huîtres",
+        "la crème",
+        "le beurre",
+        "les tripes à la mode de Caen",
+        "le cidre",
+        "les pommes",
+        "l'andouille (Vire)",
+        "le bétail",
+        "les volailles",
+        "les œufs",
+        "les fromages"
+      ]
+    },
+    {
+      "province": "Guyenne",
+      "regions_actuelles": ["Nouvelle-Aquitaine", "Occitanie"],
+      "pays": ["Périgord", "Sarladais", "Quercy"],
+      "villes": ["Périgueux", "Agen", "Cahors"],
+      "mentions": [
+        "la truffe (Périgord)",
+        "les confits",
+        "les foies gras"
+      ]
+    }
+  ]
+}

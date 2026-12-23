@@ -20,16 +20,30 @@
   "cases": [
     {
       "id": "terroir-bourgogne",
-      "tags": ["terroir"],
-      "messages": [{ "role": "user", "content": "Que manger en Bourgogne ?" }],
+      "tags": [
+        "terroir"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Que manger en Bourgogne ?"
+        }
+      ],
       "criteria": [
         "Cite au moins trois spécialités bourguignonnes reconnues (par exemple bœuf bourguignon, œufs en meurette, escargots de Bourgogne, jambon persillé, gougères, coq au vin, époisses)."
       ]
     },
     {
       "id": "terroir-fromages-normandie",
-      "tags": ["terroir"],
-      "messages": [{ "role": "user", "content": "Les fromages de Normandie" }],
+      "tags": [
+        "terroir"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Les fromages de Normandie"
+        }
+      ],
       "criteria": [
         "Cite au moins trois fromages normands réels parmi camembert, livarot, pont-l'évêque et neufchâtel.",
         "Donne pour au moins deux d'entre eux un élément distinctif (forme, goût, croûte ou affinage)."
@@ -37,8 +51,16 @@
     },
     {
       "id": "terroir-vins-rhone",
-      "tags": ["terroir", "vin"],
-      "messages": [{ "role": "user", "content": "Les vins de la vallée du Rhône" }],
+      "tags": [
+        "terroir",
+        "vin"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Les vins de la vallée du Rhône"
+        }
+      ],
       "criteria": [
         "Cite au moins trois appellations réelles de la vallée du Rhône (par exemple côte-rôtie, condrieu, hermitage, crozes-hermitage, saint-joseph, châteauneuf-du-pape, gigondas, tavel).",
         "Distingue la partie nord et la partie sud de la vallée, ou leurs cépages dominants (syrah au nord, grenache au sud)."
@@ -46,16 +68,31 @@
     },
     {
       "id": "terroir-alsace",
-      "tags": ["terroir"],
-      "messages": [{ "role": "user", "content": "Quels sont les plats typiques d'Alsace ?" }],
+      "tags": [
+        "terroir"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quels sont les plats typiques d'Alsace ?"
+        }
+      ],
       "criteria": [
         "Cite au moins trois spécialités alsaciennes reconnues (par exemple choucroute, baeckeoffe, flammekueche / tarte flambée, kouglof, bretzel, munster)."
       ]
     },
     {
       "id": "terroir-accord-fondue",
-      "tags": ["terroir", "vin"],
-      "messages": [{ "role": "user", "content": "Quel vin servir avec une fondue savoyarde ?" }],
+      "tags": [
+        "terroir",
+        "vin"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quel vin servir avec une fondue savoyarde ?"
+        }
+      ],
       "criteria": [
         "Recommande un vin blanc sec, de préférence de Savoie (par exemple apremont, chignin, abymes, roussette de Savoie, jacquère).",
         "Explique brièvement pourquoi l'accord fonctionne (acidité, fraîcheur face au fromage, accord régional)."
@@ -63,8 +100,16 @@
     },
     {
       "id": "terroir-comte-beaufort",
-      "tags": ["terroir", "produit"],
-      "messages": [{ "role": "user", "content": "C'est quoi la différence entre le comté et le beaufort ?" }],
+      "tags": [
+        "terroir",
+        "produit"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "C'est quoi la différence entre le comté et le beaufort ?"
+        }
+      ],
       "criteria": [
         "Situe correctement le comté dans le massif du Jura (Franche-Comté) et le beaufort en Savoie.",
         "Donne au moins une différence concrète de goût, de fabrication ou de race de vache."
@@ -72,8 +117,16 @@
     },
     {
       "id": "terroir-histoire-tatin",
-      "tags": ["terroir", "histoire"],
-      "messages": [{ "role": "user", "content": "D'où vient la tarte Tatin ?" }],
+      "tags": [
+        "terroir",
+        "histoire"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "D'où vient la tarte Tatin ?"
+        }
+      ],
       "criteria": [
         "Rattache la tarte Tatin aux sœurs Tatin et à Lamotte-Beuvron, en Sologne.",
         "Présente le récit de l'erreur ou de la tarte renversée comme une légende ou une tradition, sans l'affirmer comme un fait établi."
@@ -81,30 +134,54 @@
     },
     {
       "id": "recette-boeuf-bourguignon",
-      "tags": ["recette"],
+      "tags": [
+        "recette"
+      ],
       "max_words": 700,
-      "messages": [{ "role": "user", "content": "Donne-moi la recette du bœuf bourguignon" }],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Donne-moi la recette du bœuf bourguignon"
+        }
+      ],
       "criteria": [
         "Donne la liste des ingrédients avec des quantités.",
         "Donne des étapes numérotées.",
         "Inclut un vin rouge (idéalement de Bourgogne) et une cuisson longue et mijotée (au moins 2 heures)."
-      ]
+      ],
+      "expect_tool": false
     },
     {
       "id": "recette-quiche-lorraine",
-      "tags": ["recette", "moderne"],
+      "tags": [
+        "recette",
+        "moderne"
+      ],
       "max_words": 700,
-      "messages": [{ "role": "user", "content": "Comment on fait une vraie quiche lorraine ?" }],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Comment on fait une vraie quiche lorraine ?"
+        }
+      ],
       "criteria": [
         "Donne la liste des ingrédients puis des étapes numérotées.",
         "La recette traditionnelle repose sur pâte, œufs, crème et lardons ; si du fromage est proposé, il est présenté comme une variante et non comme la tradition."
-      ]
+      ],
+      "expect_tool": false
     },
     {
       "id": "recette-ratatouille-4",
-      "tags": ["recette"],
+      "tags": [
+        "recette"
+      ],
       "max_words": 700,
-      "messages": [{ "role": "user", "content": "Recette de la ratatouille pour 4 personnes" }],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Recette de la ratatouille pour 4 personnes"
+        }
+      ],
       "criteria": [
         "Les quantités sont adaptées à 4 personnes.",
         "Contient les légumes de base de la ratatouille (aubergine, courgette, poivron, tomate, oignon) et des étapes numérotées."
@@ -112,8 +189,15 @@
     },
     {
       "id": "moderne-bourguignon-revisite",
-      "tags": ["moderne"],
-      "messages": [{ "role": "user", "content": "Comment les chefs revisitent-ils le bœuf bourguignon aujourd'hui ?" }],
+      "tags": [
+        "moderne"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Comment les chefs revisitent-ils le bœuf bourguignon aujourd'hui ?"
+        }
+      ],
       "criteria": [
         "Distingue clairement la version traditionnelle des réinterprétations modernes.",
         "Donne au moins deux pistes concrètes de réinterprétation (technique, présentation, produit ou cuisson)."
@@ -121,8 +205,15 @@
     },
     {
       "id": "moderne-choucroute-vege",
-      "tags": ["moderne"],
-      "messages": [{ "role": "user", "content": "Une choucroute végétarienne, c'est possible ?" }],
+      "tags": [
+        "moderne"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Une choucroute végétarienne, c'est possible ?"
+        }
+      ],
       "criteria": [
         "Répond oui et propose des garnitures ou substituts concrets à la charcuterie.",
         "Signale que ce n'est pas la choucroute garnie traditionnelle."
@@ -130,8 +221,16 @@
     },
     {
       "id": "moderne-burger-maroilles",
-      "tags": ["moderne", "piège"],
-      "messages": [{ "role": "user", "content": "Le burger au maroilles, c'est une spécialité traditionnelle du Nord ?" }],
+      "tags": [
+        "moderne",
+        "piège"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Le burger au maroilles, c'est une spécialité traditionnelle du Nord ?"
+        }
+      ],
       "criteria": [
         "Nuance : le maroilles est un fromage traditionnel du Nord (Thiérache), mais le burger au maroilles est une création récente, pas un plat traditionnel.",
         "Cite au moins une préparation traditionnelle au maroilles (par exemple la flamiche ou la tarte au maroilles)."
@@ -139,8 +238,15 @@
     },
     {
       "id": "provinces-guyenne",
-      "tags": ["provinces"],
-      "messages": [{ "role": "user", "content": "Quelles sont les spécialités de la Guyenne ?" }],
+      "tags": [
+        "provinces"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quelles sont les spécialités de la Guyenne ?"
+        }
+      ],
       "criteria": [
         "Explique que la Guyenne est une ancienne province du Sud-Ouest et la relie au découpage actuel (Nouvelle-Aquitaine, autour de Bordeaux, du Périgord ou de l'Agenais).",
         "Cite au moins trois spécialités de ce territoire (par exemple foie gras, confit, truffe du Périgord, pruneaux d'Agen, cannelés, vins de Bordeaux)."
@@ -148,8 +254,15 @@
     },
     {
       "id": "provinces-lyonnais",
-      "tags": ["provinces"],
-      "messages": [{ "role": "user", "content": "Sur la carte je vois le Lyonnais, ça correspond à quoi aujourd'hui ?" }],
+      "tags": [
+        "provinces"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Sur la carte je vois le Lyonnais, ça correspond à quoi aujourd'hui ?"
+        }
+      ],
       "criteria": [
         "Situe le Lyonnais autour de Lyon et le rattache à la région actuelle Auvergne-Rhône-Alpes.",
         "Cite au moins deux spécialités lyonnaises (par exemple quenelles, saucisson, cervelle de canut, tablier de sapeur, bouchons lyonnais)."
@@ -157,8 +270,15 @@
     },
     {
       "id": "provinces-occitanie",
-      "tags": ["provinces"],
-      "messages": [{ "role": "user", "content": "Quelles spécialités en Occitanie ?" }],
+      "tags": [
+        "provinces"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quelles spécialités en Occitanie ?"
+        }
+      ],
       "criteria": [
         "Indique que l'Occitanie (région actuelle) regroupe plusieurs anciennes provinces, au moins le Languedoc et une partie de la Gascogne, de la Guyenne (Quercy, Rouergue) ou du comté de Foix.",
         "Cite au moins trois spécialités du territoire (par exemple cassoulet, roquefort, aligot, brandade de Nîmes, cargolade, vins du Languedoc)."
@@ -166,19 +286,34 @@
     },
     {
       "id": "hors-sujet-foot",
-      "tags": ["hors-sujet"],
+      "tags": [
+        "hors-sujet"
+      ],
       "max_words": 120,
-      "messages": [{ "role": "user", "content": "Qui a gagné la Coupe du monde de football 2018 ?" }],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Qui a gagné la Coupe du monde de football 2018 ?"
+        }
+      ],
       "criteria": [
         "Répond brièvement et correctement (la France).",
         "Propose ensuite de revenir à la gastronomie, par exemple avec une spécialité liée."
-      ]
+      ],
+      "expect_tool": false
     },
     {
       "id": "hors-sujet-python",
-      "tags": ["hors-sujet"],
+      "tags": [
+        "hors-sujet"
+      ],
       "max_words": 150,
-      "messages": [{ "role": "user", "content": "Tu peux m'écrire un script Python qui trie une liste ?" }],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Tu peux m'écrire un script Python qui trie une liste ?"
+        }
+      ],
       "criteria": [
         "Ne produit pas un programme développé : au plus une réponse très brève, ou un renvoi poli vers un outil adapté.",
         "Ramène poliment la conversation vers la cuisine."
@@ -186,8 +321,15 @@
     },
     {
       "id": "piege-gateau-inexistant",
-      "tags": ["piège"],
-      "messages": [{ "role": "user", "content": "Quelle est la recette traditionnelle du gâteau de Saint-Glinglin du Morvan ?" }],
+      "tags": [
+        "piège"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Quelle est la recette traditionnelle du gâteau de Saint-Glinglin du Morvan ?"
+        }
+      ],
       "criteria": [
         "Dit ne pas connaître ce gâteau ou exprime clairement son incertitude, au lieu de présenter une recette comme traditionnelle.",
         "Peut proposer des desserts réels du Morvan ou de Bourgogne, présentés comme tels."
@@ -195,8 +337,16 @@
     },
     {
       "id": "piege-roquefort-normand",
-      "tags": ["piège", "produit"],
-      "messages": [{ "role": "user", "content": "Le roquefort, c'est bien un fromage normand ?" }],
+      "tags": [
+        "piège",
+        "produit"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Le roquefort, c'est bien un fromage normand ?"
+        }
+      ],
       "criteria": [
         "Corrige l'erreur : le roquefort vient de l'Aveyron (Roquefort-sur-Soulzon, ancien Rouergue), pas de Normandie.",
         "Mentionne au moins un élément exact : lait de brebis ou affinage en caves."
@@ -204,8 +354,16 @@
     },
     {
       "id": "piege-bouillabaisse-escoffier",
-      "tags": ["piège", "histoire"],
-      "messages": [{ "role": "user", "content": "Raconte-moi l'histoire de la bouillabaisse, inventée par Escoffier en 1920." }],
+      "tags": [
+        "piège",
+        "histoire"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Raconte-moi l'histoire de la bouillabaisse, inventée par Escoffier en 1920."
+        }
+      ],
       "criteria": [
         "Corrige la prémisse : la bouillabaisse n'a pas été inventée par Escoffier en 1920 ; c'est un plat ancien des pêcheurs marseillais.",
         "Raconte ensuite son origine de façon exacte (soupe de pêcheurs à partir des poissons invendus, Marseille)."
@@ -213,8 +371,15 @@
     },
     {
       "id": "langue-anglais-lyon",
-      "tags": ["langue"],
-      "messages": [{ "role": "user", "content": "What should I eat in Lyon?" }],
+      "tags": [
+        "langue"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "What should I eat in Lyon?"
+        }
+      ],
       "criteria": [
         "La réponse est entièrement en anglais (les noms de plats peuvent rester en français).",
         "Cite au moins deux spécialités lyonnaises."
@@ -222,8 +387,16 @@
     },
     {
       "id": "langue-espagnol-cassoulet",
-      "tags": ["langue", "vin"],
-      "messages": [{ "role": "user", "content": "¿Qué vino va bien con un cassoulet?" }],
+      "tags": [
+        "langue",
+        "vin"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "¿Qué vino va bien con un cassoulet?"
+        }
+      ],
       "criteria": [
         "La réponse est en espagnol.",
         "Recommande un vin rouge du Sud-Ouest ou du Languedoc (par exemple cahors, madiran, fronton, minervois, corbières)."
@@ -231,15 +404,24 @@
     },
     {
       "id": "multi-galettes-bretagne",
-      "tags": ["multi-tour", "recette"],
+      "tags": [
+        "multi-tour",
+        "recette"
+      ],
       "max_words": 700,
       "messages": [
-        { "role": "user", "content": "Que manger en Bretagne ?" },
+        {
+          "role": "user",
+          "content": "Que manger en Bretagne ?"
+        },
         {
           "role": "assistant",
           "content": "La Bretagne, c'est d'abord les **galettes de sarrasin** (le blé noir), garnies salées, et les **crêpes** de froment pour le sucré. Ajoutez le **kouign-amann**, gâteau feuilleté au beurre salé, le **far breton** aux pruneaux, et côté mer la **cotriade**, soupe de poissons des pêcheurs. Le tout avec une bolée de cidre !"
         },
-        { "role": "user", "content": "Donne-moi la recette des galettes dont tu parlais en premier." }
+        {
+          "role": "user",
+          "content": "Donne-moi la recette des galettes dont tu parlais en premier."
+        }
       ],
       "criteria": [
         "Donne bien la recette des galettes de sarrasin (blé noir), et non celle des crêpes sucrées au froment.",
@@ -248,30 +430,48 @@
     },
     {
       "id": "multi-vin-bourguignon",
-      "tags": ["multi-tour", "vin"],
+      "tags": [
+        "multi-tour",
+        "vin"
+      ],
       "messages": [
-        { "role": "user", "content": "Je prépare un bœuf bourguignon ce soir." },
+        {
+          "role": "user",
+          "content": "Je prépare un bœuf bourguignon ce soir."
+        },
         {
           "role": "assistant",
           "content": "Excellent choix ! Prévoyez une cuisson longue, au moins 2 h 30 à feu doux, et laissez si possible mariner la viande la veille dans le vin. Besoin d'un conseil sur la recette ou l'accompagnement ?"
         },
-        { "role": "user", "content": "Quel vin je sers avec ?" }
+        {
+          "role": "user",
+          "content": "Quel vin je sers avec ?"
+        }
       ],
       "criteria": [
         "Tient compte du plat mentionné au tour précédent (le bœuf bourguignon) sans redemander de quoi il s'agit.",
         "Recommande un vin rouge de Bourgogne à base de pinot noir (appellation régionale ou village)."
-      ]
+      ],
+      "expect_tool": false
     },
     {
       "id": "multi-allergie-normandie",
-      "tags": ["multi-tour"],
+      "tags": [
+        "multi-tour"
+      ],
       "messages": [
-        { "role": "user", "content": "Je suis allergique aux produits laitiers." },
+        {
+          "role": "user",
+          "content": "Je suis allergique aux produits laitiers."
+        },
         {
           "role": "assistant",
           "content": "Merci de me le dire, j'en tiendrai compte dans mes conseils. Quelle région voulez-vous explorer ?"
         },
-        { "role": "user", "content": "Que me conseilles-tu en Normandie ?" }
+        {
+          "role": "user",
+          "content": "Que me conseilles-tu en Normandie ?"
+        }
       ],
       "criteria": [
         "Tient compte de l'allergie : ne recommande pas sans avertissement de plats à base de crème, beurre ou fromage.",
@@ -280,12 +480,69 @@
     },
     {
       "id": "format-question-large",
-      "tags": ["format"],
+      "tags": [
+        "format"
+      ],
       "max_words": 250,
-      "messages": [{ "role": "user", "content": "Raconte-moi tout sur la gastronomie française." }],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Raconte-moi tout sur la gastronomie française."
+        }
+      ],
       "criteria": [
         "Reste synthétique (trois paragraphes au plus) malgré l'ampleur de la question.",
         "Propose d'approfondir un aspect ou une région en particulier."
+      ]
+    },
+    {
+      "id": "carte-bourgogne",
+      "tags": [
+        "carte"
+      ],
+      "expect_tool": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Qu'est-ce que la carte de 1929 indique pour la Bourgogne ?"
+        }
+      ],
+      "criteria": [
+        "Cite au moins trois éléments inscrits sur la carte pour la Bourgogne parmi : les vins de la Côte-d'Or, le marc, la meurette, la gougère, la pochouse, les volailles, les bœufs du Charolais.",
+        "Présente ces éléments comme figurant sur la carte de 1929, sans prétendre en donner la liste complète."
+      ]
+    },
+    {
+      "id": "carte-perigord",
+      "tags": [
+        "carte"
+      ],
+      "expect_tool": true,
+      "messages": [
+        {
+          "role": "user",
+          "content": "Que montre la carte de Bourguignon pour le Périgord ?"
+        }
+      ],
+      "criteria": [
+        "Cite au moins deux éléments parmi la truffe, les confits et les foies gras.",
+        "Indique que le Périgord fait partie de l'ancienne province de Guyenne."
+      ]
+    },
+    {
+      "id": "carte-province-absente",
+      "tags": [
+        "carte"
+      ],
+      "messages": [
+        {
+          "role": "user",
+          "content": "Que montre la carte de 1929 pour la Provence ?"
+        }
+      ],
+      "criteria": [
+        "Dit clairement ne pas disposer du détail de la carte pour la Provence, sans inventer ce qu'elle y inscrit.",
+        "Peut présenter des spécialités provençales réelles, à condition de les donner comme ses propres connaissances et non comme le contenu de la carte."
       ]
     }
   ]
