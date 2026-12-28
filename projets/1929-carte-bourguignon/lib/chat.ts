@@ -2,7 +2,18 @@
 
 export type ChatMessage = { role: "user" | "assistant"; content: string };
 
-export type Usage = { input_tokens: number; output_tokens: number };
+/**
+ * Tokens consommés. input_tokens ne compte que la partie lue hors cache, au plein tarif :
+ * entrée totale = input_tokens + cache_creation_input_tokens + cache_read_input_tokens.
+ */
+export type Usage = {
+  input_tokens: number;
+  output_tokens: number;
+  /** Écrits dans le cache (facturés 1,25 × le prix d'entrée). */
+  cache_creation_input_tokens: number;
+  /** Relus depuis le cache (0,1 × le prix d'entrée sur Haiku 5.5, 0,05 × sur Opus 5.5). */
+  cache_read_input_tokens: number;
+};
 
 /**
  * Événements envoyés par /api/chat au navigateur, un objet JSON par ligne (NDJSON).

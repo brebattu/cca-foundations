@@ -4,7 +4,13 @@
 
 import type { CodeChecks, Criterion } from "./grading";
 
-export type Usage = { input_tokens: number; output_tokens: number };
+/** Champs du cache absents des résultats d'avant le prompt caching : ils comptent alors pour 0. */
+export type Usage = {
+  input_tokens: number;
+  output_tokens: number;
+  cache_creation_input_tokens?: number;
+  cache_read_input_tokens?: number;
+};
 
 export type Verdict = Criterion & { reason: string; pass: boolean };
 
@@ -64,17 +70,20 @@ export type Stats = {
   /** Échecs (run normal) ou critères validés à tort (null-test). */
   failures: Failure[];
   cost: {
-    model: Usage & { usd: number | null };
-    judge: Usage & { usd: number | null };
+    model: Required<Usage> & { usd: number | null };
+    judge: Required<Usage> & { usd: number | null };
   };
   latency_median_s: number | null;
 };
 
-// Prix en dollars par million de tokens (entrée, sortie), pour estimer le coût d'un run.
-const PRICES: Record<string, { input: number; output: number }> = {
-  "claude-opus-5-5": { input: 4, output: 20 },
-  "claude-sonnet-5-5": { input: 2, output: 10 },
-  "claude-haiku-5-5": { input: 0.1, output: 0.5 },
+// Prix en dollars par million de tokens, pour estimer le coût d'un run (page Pricing de la
+// doc Anthropic, lue le 27/12/2026). cache_write : écriture 5 minutes (1,25 × l'entrée) ;
+// cache_read : lecture (0,05 × l'entrée sur Opus et Sonnet 5.5, 0,1 × sur Haiku 5.5).
+// Haiku 5.5 : tarif des prompts de 100 000 tokens au plus.
+const PRICES: Record<string, { input: number; cache_write: number; cache_read: number; output: number }> = {
+  "claude-opus-5-5": { input: 4, cache_write: 5, cache_read: 0.2, output: 20 },
+  "claude-sonnet-5-5": { input: 2, cache_write: 2.5, cache_read: 0.1, output: 10 },
+  "claude-haiku-5-5": { input: 0.1, cache_write: 0.125, cache_read: 0.01, output: 0.5 },
 };
 
 export function meanCI(xs: number[]): MeanCI {
@@ -99,20 +108,26 @@ const toRate = (flags: boolean[]): Rate => ({
   total: flags.length,
 });
 
-function sumUsage(usages: Usage[]): Usage {
-  return usages.reduce(
+function sumUsage(usages: Usage[]): Required<Usage> {
+  return usages.reduce<Required<Usage>>(
     (a, u) => ({
       input_tokens: a.input_tokens + u.input_tokens,
       output_tokens: a.output_tokens + u.output_tokens,
+      cache_creation_input_tokens: a.cache_creation_input_tokens + (u.cache_creation_input_tokens ?? 0),
+      cache_read_input_tokens: a.cache_read_input_tokens + (u.cache_read_input_tokens ?? 0),
     }),
-    { input_tokens: 0, output_tokens: 0 },
+    { input_tokens: 0, output_tokens: 0, cache_creation_input_tokens: 0, cache_read_input_tokens: 0 },
   );
 }
 
-function withCost(modelId: string, usage: Usage) {
+function withCost(modelId: string, usage: Required<Usage>) {
   const price = PRICES[modelId];
   const usd = price
-    ? (usage.input_tokens * price.input + usage.output_tokens * price.output) / 1e6
+    ? (usage.input_tokens * price.input +
+        usage.cache_creation_input_tokens * price.cache_write +
+        usage.cache_read_input_tokens * price.cache_read +
+        usage.output_tokens * price.output) /
+      1e6
     : null;
   return { ...usage, usd };
 }

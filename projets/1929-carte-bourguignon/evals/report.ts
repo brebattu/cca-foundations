@@ -213,7 +213,7 @@ export function renderReport(stats: Stats, results: Result[], cases: EvalCase[])
     ${sorted.map((r) => caseDetails(r, caseById.get(r.id), stats.null_test)).join("")}
   </section>
 
-  <p class="muted">Tokens — modèle testé : ${stats.cost.model.input_tokens} en entrée, ${stats.cost.model.output_tokens} en sortie (${fmtUsd(stats.null_test ? 0 : stats.cost.model.usd)}) · juge : ${stats.cost.judge.input_tokens} / ${stats.cost.judge.output_tokens} (${fmtUsd(stats.cost.judge.usd)}). Coûts estimés à partir des prix publics.</p>
+  <p class="muted">Tokens — modèle testé : ${stats.cost.model.input_tokens} en entrée hors cache, ${stats.cost.model.cache_creation_input_tokens} écrits dans le cache, ${stats.cost.model.cache_read_input_tokens} relus depuis le cache, ${stats.cost.model.output_tokens} en sortie (${fmtUsd(stats.null_test ? 0 : stats.cost.model.usd)}) · juge : ${stats.cost.judge.input_tokens} / ${stats.cost.judge.output_tokens} (${fmtUsd(stats.cost.judge.usd)}). Coûts estimés à partir des prix publics.</p>
 </main>
 </body>
 </html>

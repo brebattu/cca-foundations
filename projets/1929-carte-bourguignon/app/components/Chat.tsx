@@ -251,7 +251,9 @@ export default function Chat() {
         {composer}
         {lastUsage && (
           <p className="usage">
-            Dernier tour : {lastUsage.input_tokens} tokens en entrée,{" "}
+            Dernier tour : {lastUsage.input_tokens} tokens en entrée hors cache,{" "}
+            {lastUsage.cache_read_input_tokens} relus depuis le cache,{" "}
+            {lastUsage.cache_creation_input_tokens} écrits dans le cache,{" "}
             {lastUsage.output_tokens} en sortie.
           </p>
         )}

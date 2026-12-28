@@ -117,9 +117,18 @@ const metaFile = join(resultsDir, "meta.json");
 
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 const round = (x: number, digits: number) => Number(x.toFixed(digits));
-const pickUsage = (u: Usage): Usage => ({
+// Le SDK renvoie null pour les champs du cache quand il n'y en a pas : on les ramène à 0.
+type ApiUsage = {
+  input_tokens: number;
+  output_tokens: number;
+  cache_creation_input_tokens?: number | null;
+  cache_read_input_tokens?: number | null;
+};
+const pickUsage = (u: ApiUsage): Required<Usage> => ({
   input_tokens: u.input_tokens,
   output_tokens: u.output_tokens,
+  cache_creation_input_tokens: u.cache_creation_input_tokens ?? 0,
+  cache_read_input_tokens: u.cache_read_input_tokens ?? 0,
 });
 
 async function generate(evalCase: EvalCase) {
@@ -153,7 +162,7 @@ async function runJob(job: Job, common: Criterion[]): Promise<Result> {
           answer: NULL_ANSWERS[nullKind],
           stop_reason: "end_turn",
           model: "null-test",
-          usage: { input_tokens: 0, output_tokens: 0 },
+          usage: pickUsage({ input_tokens: 0, output_tokens: 0 }),
           latency_s: 0,
           tool_calls: [],
         };
@@ -221,6 +230,7 @@ function printSummary(stats: Stats) {
   if (!stats.null_test) {
     const m = stats.cost.model;
     line(`modèle testé (${stats.model})`, `${m.input_tokens} in / ${m.output_tokens} out, ${fmtUsd(m.usd)}`);
+    line("cache du modèle testé", `${m.cache_creation_input_tokens} écrits / ${m.cache_read_input_tokens} relus`);
     line("latence médiane", `${stats.latency_median_s} s`);
   }
   const j = stats.cost.judge;

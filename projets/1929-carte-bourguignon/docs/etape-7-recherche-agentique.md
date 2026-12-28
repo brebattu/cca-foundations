@@ -126,6 +126,7 @@ export const CHERCHER_RECETTES_1928: Anthropic.Tool = {
 };
 ```
 
+- **Citations natives :** renvoyer les extraits dans le `tool_result` sous forme de blocs `search_result` (`source` = référence de la page Gallica, `title` = titre de la recette, `citations: { enabled: true }`). Claude attache alors à sa réponse des citations vérifiables (`cited_text`, `search_result_index`), affichables en [1] avec le passage au survol. Un `tool_result` qui contient un `search_result` ne doit contenir que des `search_result`. Doc : <https://platform.claude.com/docs/en/build-with-claude/search-results>
 - `TOOL_STATUS` : `chercher_recettes_1928: "Le chef feuillette son livre de 1928…"`.
 - Le résultat doit contenir la source et un avertissement : texte issu d'un OCR, quantités et techniques d'époque.
 - Aucun résultat pertinent : renvoyer une liste vide avec un message clair, et non une erreur. Claude dit alors que le livre ne contient pas ce plat, puis répond avec ses connaissances en le précisant.
@@ -159,6 +160,7 @@ Deux choses à mesurer séparément. Si le bon chunk n'est pas retrouvé, Claude
 - [ ] `lib/search.ts` avec BM25
 - [ ] Éval de récupération (top 3)
 - [ ] Outil `chercher_recettes_1928` et statut dans le navigateur
+- [ ] Extraits en blocs `search_result` avec citations, affichées en [1] dans l'interface
 - [ ] Prompt v7 et cas d'éval, comparaison avec v6
 - [ ] (Si justifié) Niveau 2 : embeddings Voyage et RRF
 - [ ] Cocher l'étape 7 dans le README

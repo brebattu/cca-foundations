@@ -58,7 +58,12 @@ export async function runChat(messages: ChatMessage[], options: ChatOptions = {}
   // Historique de travail : il contiendra aussi les tool_use et tool_result de cette
   // question. Ils ne sont pas renvoyés au navigateur, qui ne garde que le texte.
   const history: Anthropic.MessageParam[] = [...messages];
-  const usage: Usage = { input_tokens: 0, output_tokens: 0 };
+  const usage: Usage = {
+    input_tokens: 0,
+    output_tokens: 0,
+    cache_creation_input_tokens: 0,
+    cache_read_input_tokens: 0,
+  };
   const toolCalls: ToolCall[] = [];
   let text = "";
   const tools = options.tools ?? TOOLS;
@@ -68,7 +73,21 @@ export async function runChat(messages: ChatMessage[], options: ChatOptions = {}
       {
         model: options.model ?? DEFAULT_MODEL,
         max_tokens: MAX_TOKENS,
-        system: options.system ?? SYSTEM_PROMPT, // paramètre à part, pas un message
+        // Prompt caching, deux breakpoints. Ordre de lecture de l'API : tools, system, messages.
+        // Breakpoint 1, fixe, à la fin du system : enregistre tools + system. Cette
+        // sauvegarde ne dépend d'aucune question, elle sert donc à toutes les conversations.
+        // Le system doit rester identique au caractère près : rien de variable dedans (date…).
+        system: [
+          {
+            type: "text",
+            text: options.system ?? SYSTEM_PROMPT,
+            cache_control: { type: "ephemeral" },
+          },
+        ],
+        // Breakpoint 2, mobile : posé par l'API sur le dernier bloc de la requête, il avance
+        // à chaque appel. L'appel suivant (tour de conversation ou 2e appel de la boucle
+        // d'outils) relit tout ce qui a été enregistré et n'écrit que la nouveauté.
+        cache_control: { type: "ephemeral" },
         messages: history,
         ...(tools.length ? { tools } : {}), // à renvoyer à chaque appel de la boucle
       },
@@ -89,6 +108,8 @@ export async function runChat(messages: ChatMessage[], options: ChatOptions = {}
     const message = await stream.finalMessage();
     usage.input_tokens += message.usage.input_tokens;
     usage.output_tokens += message.usage.output_tokens;
+    usage.cache_creation_input_tokens += message.usage.cache_creation_input_tokens ?? 0;
+    usage.cache_read_input_tokens += message.usage.cache_read_input_tokens ?? 0;
 
     if (message.stop_reason !== "tool_use") {
       return { text, stop_reason: message.stop_reason, model: message.model, usage, tool_calls: toolCalls };
