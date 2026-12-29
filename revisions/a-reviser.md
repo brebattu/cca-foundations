@@ -6,7 +6,7 @@ Sujets pas encore maîtrisés, à revoir avant l'examen. Cocher quand c'est acqu
 
 ### Prompt caching
 
-Fiche : [features-of-claude.md](../modules/01-building-with-the-claude-api/features-of-claude.md#prompt-caching), sections *Prompt caching*, *Rules of prompt caching* et *Prompt caching in action*.
+Fiche : [06-features-of-claude.md](../modules/01-building-with-the-claude-api/06-features-of-claude.md#prompt-caching), sections *Prompt caching*, *Rules of prompt caching* et *Prompt caching in action*.
 
 - [ ] Un breakpoint (`cache_control`) enregistre **tout depuis le début de la requête** jusqu'au bloc marqué, pas seulement ce bloc.
 - [ ] Ordre de lecture : tools, puis system, puis messages. Un changement invalide le cache de tout ce qui suit.
@@ -16,11 +16,11 @@ Fiche : [features-of-claude.md](../modules/01-building-with-the-claude-api/featu
 - [ ] Savoir pourquoi le cache reste à 0, sans erreur.
 - [ ] Questions de vérification Q5 à Q9, Q13 et Q14.
 
-**Pour pratiquer :** compléter les deux `TODO` de [003_caching.ipynb](../modules/01-building-with-the-claude-api/003_caching.ipynb), ou ajouter le cache au projet 1929 (`projets/1929-carte-bourguignon/lib/claude.ts`) et observer `usage`.
+**Pour pratiquer :** compléter les deux `TODO` de [003_caching.ipynb](../projets/features-of-claudes-scripts/003_caching.ipynb), ou ajouter le cache au projet 1929 (`projets/1929-carte-bourguignon/lib/claude.ts`) et observer `usage`.
 
 ### Code execution et Files API
 
-Fiche : [features-of-claude.md](../modules/01-building-with-the-claude-api/features-of-claude.md#code-execution-and-the-files-api), section *Code execution and the Files API*.
+Fiche : [06-features-of-claude.md](../modules/01-building-with-the-claude-api/06-features-of-claude.md#code-execution-and-the-files-api), section *Code execution and the Files API*.
 
 - [ ] Rôles séparés : la Files API stocke les fichiers (c'est ton code qui agit) ; la code execution donne à Claude un conteneur isolé (c'est Claude qui agit).
 - [ ] La code execution est une *server tool* : aucun `tool_result` à renvoyer.
@@ -31,4 +31,4 @@ Fiche : [features-of-claude.md](../modules/01-building-with-the-claude-api/featu
 - [ ] Sécurité : un `file_id` est visible par tout le workspace, ne jamais en accepter un venant d'un utilisateur.
 - [ ] Questions de vérification Q10 à Q12.
 
-**Pour pratiquer :** relancer [005_code_execution.ipynb](../modules/01-building-with-the-claude-api/005_code_execution.ipynb) après avoir retiré `temperature` de `params`, et comparer le résultat de Claude aux repères de la fiche (38,6 % de churn).
+**Pour pratiquer :** relancer [005_code_execution.ipynb](../projets/features-of-claudes-scripts/005_code_execution.ipynb) après avoir retiré `temperature` de `params`, et comparer le résultat de Claude aux repères de la fiche (38,6 % de churn).

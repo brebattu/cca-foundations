@@ -1,7 +1,7 @@
 # Étape 7 : recherche agentique dans un livre de recettes anciennes
 
 > **Statut :** à faire, solution retenue mais pas encore implémentée.
-> **Notion du cours :** RAG and Agentic Search (`modules/01-building-with-the-claude-api/rag-and-agentic-search.md`).
+> **Notion du cours :** RAG and Agentic Search (`modules/01-building-with-the-claude-api/05-rag-and-agentic-search.md`).
 
 ## Objectif
 
